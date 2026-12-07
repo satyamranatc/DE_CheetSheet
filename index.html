@@ -1,0 +1,4325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Kitchen — A Plain-English Animated Story of Pandas &amp; Data Engineering</title>
+  <meta name="description" content="Start from zero jargon. Follow a neighborhood baker through an animated story to understand Pandas, Data Engineering prerequisites, and how real data pipelines work." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       Premium Storybook Architectural Design System
+       Porcelain Studio Canvas + Deep Sapphire Cinema Stage + Functional Signals
+       ========================================================================== */
+    :root {
+      --bg-canvas: #F7F8FC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EEF2F9;
+
+      --bg-stage: #071224;
+      --bg-stage-panel: #102342;
+      --bg-code: #081427;
+
+      --ink-primary: #0B1628;
+      --ink-secondary: #3E506B;
+      --ink-muted: #697C98;
+      --ink-on-dark: #F3F7FF;
+      --ink-on-dark-muted: #9CB6DA;
+
+      --border-hairline: rgba(11, 22, 40, 0.09);
+      --border-medium: rgba(11, 22, 40, 0.15);
+      --border-dark: rgba(168, 204, 255, 0.15);
+      --border-dark-bright: rgba(168, 204, 255, 0.30);
+
+      /* Layered Elevation */
+      --shadow-xs: 0 1px 2px rgba(11, 22, 40, 0.04);
+      --shadow-sm: 0 1px 2px rgba(11, 22, 40, 0.04), 0 6px 18px -4px rgba(11, 22, 40, 0.06);
+      --shadow-md: 0 2px 4px rgba(11, 22, 40, 0.04), 0 16px 38px -10px rgba(11, 22, 40, 0.10);
+      --shadow-lg: 0 4px 12px rgba(11, 22, 40, 0.05), 0 28px 64px -16px rgba(11, 22, 40, 0.15);
+      --shadow-stage: 0 32px 80px -16px rgba(2, 8, 20, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+      /* Functional Signal Palette */
+      --signal-cobalt: #2358F5;
+      --signal-cobalt-glow: rgba(35, 88, 245, 0.26);
+      --signal-cobalt-soft: #EBF1FF;
+
+      --signal-amber: #C97608;
+      --signal-amber-bright: #F4AD3D;
+      --signal-amber-soft: #FEF5E3;
+
+      --signal-crimson: #C92E42;
+      --signal-crimson-bright: #FF6275;
+      --signal-crimson-soft: #FDECEF;
+
+      --signal-emerald: #08825B;
+      --signal-emerald-bright: #24CE97;
+      --signal-emerald-soft: #E4F8F0;
+
+      --signal-violet: #5D43E0;
+      --signal-violet-bright: #9A86FF;
+      --signal-violet-soft: #F0EDFF;
+
+      --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-code: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius-xs: 8px;
+      --radius-sm: 11px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-xl: 26px;
+
+      --max-w: 1180px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% -5%, rgba(35, 88, 245, 0.075), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 88% 8%, rgba(36, 206, 151, 0.055), transparent 55%),
+        radial-gradient(rgba(11, 22, 40, 0.032) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      color: var(--ink-primary);
+      margin: 0;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    p {
+      margin: 0;
+      color: var(--ink-secondary);
+      max-width: 63ch;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--signal-cobalt);
+      outline-offset: 3px;
+    }
+
+    code, pre {
+      font-family: var(--font-code);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ==========================================================================
+       Sticky Frosted Architectural Navigation
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(247, 248, 252, 0.80);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.16rem;
+      letter-spacing: -0.035em;
+      color: var(--ink-primary);
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 6px rgba(11, 22, 40, 0.16));
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(11, 22, 40, 0.04);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .site-nav a {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .site-nav a:hover {
+      color: var(--ink-primary);
+    }
+
+    .site-nav a.is-active {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      box-shadow: 0 1px 4px rgba(11, 22, 40, 0.09);
+    }
+
+    .nav-cta {
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      font-size: 0.87rem;
+      font-weight: 600;
+      box-shadow: 0 2px 10px rgba(11, 22, 40, 0.16);
+      transition: background-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--signal-cobalt);
+      box-shadow: 0 6px 18px var(--signal-cobalt-glow);
+      transform: translateY(-1px);
+    }
+
+    .read-progress {
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--signal-cobalt), var(--signal-emerald-bright));
+      transition: width 0.08s linear;
+    }
+
+    /* ==========================================================================
+       Buttons
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s var(--ease-out), box-shadow 0.2s ease, color 0.2s ease;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #336BFF 0%, #1F52E8 100%);
+      color: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(11, 22, 40, 0.12), 0 8px 22px -4px rgba(35, 88, 245, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(180deg, #3D73FF 0%, #1A49D6 100%);
+      box-shadow: 0 2px 4px rgba(11, 22, 40, 0.14), 0 12px 28px -4px rgba(35, 88, 245, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border-color: var(--border-medium);
+      box-shadow: var(--shadow-xs), var(--inner-highlight);
+    }
+
+    .btn-secondary:hover {
+      background: #FFFFFF;
+      border-color: rgba(11, 22, 40, 0.28);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+
+    .btn-stage {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--ink-on-dark);
+      border-color: var(--border-dark);
+      padding: 10px 15px;
+      font-size: 0.87rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-stage:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--border-dark-bright);
+    }
+
+    .btn-stage[aria-pressed="true"] {
+      background: rgba(36, 206, 151, 0.18);
+      border-color: rgba(36, 206, 151, 0.52);
+      color: #9CF2D5;
+    }
+
+    .btn-stage-primary {
+      background: linear-gradient(180deg, #3972FF 0%, #2358F5 100%);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.16);
+      padding: 10px 18px;
+      font-size: 0.87rem;
+      box-shadow: 0 8px 22px -4px rgba(35, 88, 245, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    }
+
+    .btn-stage-primary:hover {
+      background: linear-gradient(180deg, #4B7FFF 0%, #2C62FF 100%);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       Hero Section — Pure Day-0 Layman Story Opening (Zero Technical Jargon!)
+       ========================================================================== */
+    .hero {
+      padding: 72px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.04fr);
+      gap: 54px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.55rem, 4.6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.042em;
+      line-height: 1.04;
+      margin-bottom: 22px;
+      color: var(--ink-primary);
+    }
+
+    .hero-lead {
+      font-size: 1.12rem;
+      line-height: 1.72;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+    }
+
+    .hero-reassure {
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero-promise {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .hero-promise span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-amber { background: var(--signal-amber-bright); }
+    .dot-emerald { background: var(--signal-emerald-bright); }
+    .dot-cobalt { background: var(--signal-cobalt); }
+
+    /* Hero Kinetic Preview — Pure Everyday Bakery Story Bezel */
+    .hero-kinetic-outer {
+      padding: 10px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, #FFFFFF 0%, #EEF3FA 100%);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-lg), var(--inner-highlight);
+    }
+
+    .hero-kinetic {
+      background: radial-gradient(circle at 50% 0%, #12284B 0%, #09162B 70%);
+      border: 1px solid rgba(168, 204, 255, 0.16);
+      border-radius: 18px;
+      padding: 18px 20px 16px;
+      color: var(--ink-on-dark);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-kinetic-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-dark);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-on-dark-muted);
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(36, 206, 151, 0.14);
+      border: 1px solid rgba(36, 206, 151, 0.30);
+      color: #8FF0CF;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .live-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--signal-emerald-bright);
+      box-shadow: 0 0 8px var(--signal-emerald-bright);
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    .hero-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hero-kinetic-caption {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-dark);
+      font-size: 0.86rem;
+      color: var(--ink-on-dark-muted);
+      line-height: 1.55;
+      max-width: none;
+    }
+
+    /* ==========================================================================
+       Prologue: The 60-Second Plain-English Bridge (Before Any Code Appears)
+       ========================================================================== */
+    .prologue-section {
+      padding: 20px 0 88px;
+    }
+
+    .prologue-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      padding: 36px 38px;
+      box-shadow: var(--shadow-md), var(--inner-highlight);
+    }
+
+    .prologue-head {
+      margin-bottom: 28px;
+    }
+
+    .prologue-head h2 {
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      margin-bottom: 8px;
+    }
+
+    .prologue-head p {
+      font-size: 1.02rem;
+    }
+
+    .prologue-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .prologue-item {
+      padding: 22px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .prologue-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .prologue-item h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .prologue-item p {
+      font-size: 0.93rem;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .prologue-reveal {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    /* ==========================================================================
+       Chapter 1: Full-Bleed 6-Act Animated Story Cinema
+       ========================================================================== */
+    .story-section {
+      background-color: var(--bg-stage);
+      color: var(--ink-on-dark);
+      padding: 96px 0 108px;
+      position: relative;
+      background-image:
+        radial-gradient(ellipse 70% 42% at 50% 0%, rgba(35, 88, 245, 0.20), transparent 65%),
+        radial-gradient(ellipse 50% 40% at 88% 92%, rgba(93, 67, 224, 0.14), transparent 60%),
+        linear-gradient(rgba(168, 204, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 204, 255, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+      border-top: 1px solid rgba(168, 204, 255, 0.12);
+      border-bottom: 1px solid rgba(168, 204, 255, 0.12);
+    }
+
+    .story-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .story-section h2 {
+      color: #FFFFFF;
+      font-size: clamp(2.1rem, 3.6vw, 3rem);
+      margin-bottom: 10px;
+    }
+
+    .story-section .story-intro {
+      color: var(--ink-on-dark-muted);
+      font-size: 1.05rem;
+      max-width: 58ch;
+    }
+
+    .story-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 6-Act Story Timeline Selector */
+    .act-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .act-tab {
+      position: relative;
+      text-align: left;
+      padding: 13px 13px 15px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-dark);
+      color: var(--ink-on-dark-muted);
+      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.2s var(--ease-out), box-shadow 0.22s ease;
+      overflow: hidden;
+    }
+
+    .act-tab:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--border-dark-bright);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .act-tab[aria-selected="true"] {
+      background: linear-gradient(180deg, rgba(35, 88, 245, 0.24) 0%, rgba(16, 35, 66, 0.92) 100%);
+      border-color: rgba(110, 162, 255, 0.58);
+      color: #FFFFFF;
+      box-shadow: 0 10px 26px -10px rgba(35, 88, 245, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .act-num {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #84B2FF;
+      margin-bottom: 3px;
+    }
+
+    .act-tab:not([aria-selected="true"]) .act-num {
+      color: #7D99C2;
+    }
+
+    .act-name {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.2;
+    }
+
+    .act-progress-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #5C95FF, var(--signal-emerald-bright));
+      box-shadow: 0 0 10px rgba(36, 206, 151, 0.65);
+    }
+
+    /* Main SVG Diorama Console */
+    .stage-frame {
+      background: #081529;
+      border: 1px solid rgba(168, 204, 255, 0.22);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-stage);
+    }
+
+    .stage-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 22px;
+      background: rgba(16, 35, 66, 0.72);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .stage-clock-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: var(--ink-on-dark-muted);
+    }
+
+    .stage-clock-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(35, 88, 245, 0.22);
+      border: 1px solid rgba(110, 162, 255, 0.40);
+      font-family: var(--font-code);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #CFE2FF;
+    }
+
+    .stage-quote {
+      font-size: 0.88rem;
+      font-style: italic;
+      color: #FDE68A;
+    }
+
+    .stage-canvas-wrap {
+      position: relative;
+      width: 100%;
+      background:
+        radial-gradient(ellipse 68% 58% at 50% 0%, rgba(56, 128, 255, 0.16), transparent 68%),
+        linear-gradient(180deg, #09172E 0%, #071224 100%);
+    }
+
+    .stage-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .story-act-group {
+      display: none;
+    }
+
+    .story-act-group.is-active {
+      display: block;
+      animation: actReveal 0.48s var(--ease-out);
+    }
+
+    @keyframes actReveal {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SVG Motion Choreography */
+    @keyframes beltScroll {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -48; }
+    }
+
+    @keyframes beltScrollSlow {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -32; }
+    }
+
+    @keyframes vanBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+
+    @keyframes scannerSweep {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(515px); }
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.62; }
+    }
+
+    @keyframes pressStroke {
+      0%, 20%, 100% { transform: translateY(0px); }
+      48%, 62% { transform: translateY(34px); }
+    }
+
+    @keyframes barGrow {
+      0% { transform: scaleY(0.12); }
+      100% { transform: scaleY(1); }
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes floatSlowAlt {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(4px); }
+    }
+
+    .anim-belt { animation: beltScroll 1.3s linear infinite; }
+    .anim-belt-slow { animation: beltScrollSlow 2s linear infinite; }
+    .anim-van { animation: vanBob 2.4s ease-in-out infinite; }
+    .anim-scanner { animation: scannerSweep 4.4s ease-in-out infinite; }
+    .anim-badge { animation: badgePulse 1.7s ease-in-out infinite; }
+    .anim-press { animation: pressStroke 3.2s cubic-bezier(0.55, 0.05, 0.35, 1) infinite; }
+    .anim-float { animation: floatSoft 3.2s ease-in-out infinite; }
+    .anim-float-alt { animation: floatSlowAlt 3.6s ease-in-out infinite; }
+    .anim-bar {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: barGrow 0.9s var(--ease-out) both;
+    }
+
+    /* Narration Deck inside Console */
+    .stage-narration {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 32px;
+      padding: 28px 32px;
+      background: linear-gradient(180deg, rgba(16, 35, 66, 0.96) 0%, rgba(12, 28, 54, 0.98) 100%);
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .stage-narration.is-layman-only {
+      grid-template-columns: 1fr;
+    }
+
+    .stage-narration.is-layman-only .stage-meta-stack {
+      display: none;
+    }
+
+    .narration-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .narration-body {
+      color: var(--ink-on-dark-muted);
+      font-size: 1.02rem;
+      line-height: 1.72;
+      margin-bottom: 18px;
+      max-width: 68ch;
+    }
+
+    .narration-takeaway {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: var(--radius-xs);
+      background: rgba(36, 206, 151, 0.12);
+      border: 1px solid rgba(36, 206, 151, 0.30);
+      color: #9CF2D5;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .stage-meta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .meta-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(6, 16, 33, 0.72);
+      border: 1px solid var(--border-dark);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .meta-box-label {
+      display: block;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: #82B1FF;
+      margin-bottom: 5px;
+    }
+
+    .meta-box-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.45;
+    }
+
+    .meta-code {
+      margin: 4px 0 0;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: #DBEAFE;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .tok-kw { color: #B5A4FF; }
+    .tok-fn { color: #6FC1FF; }
+    .tok-str { color: #6CECD2; }
+    .tok-num { color: #FCD382; }
+    .tok-cmt { color: #6E8AB0; }
+
+    /* ==========================================================================
+       Section 2: Pandas Plain-English Anatomy & Live Workbench
+       ========================================================================== */
+    .content-section {
+      padding: 104px 0;
+    }
+
+    .section-head {
+      margin-bottom: 46px;
+    }
+
+    .story-bridge-note {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--signal-cobalt-soft);
+      color: var(--signal-cobalt);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.05rem, 3.5vw, 2.9rem);
+      margin-bottom: 14px;
+    }
+
+    .section-head p {
+      font-size: 1.08rem;
+      line-height: 1.68;
+      color: var(--ink-secondary);
+    }
+
+    /* Anatomy Split */
+    .anatomy-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+      gap: 36px;
+      align-items: start;
+      margin-bottom: 72px;
+    }
+
+    .anatomy-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .anatomy-btn {
+      text-align: left;
+      padding: 17px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.18s var(--ease-out);
+    }
+
+    .anatomy-btn:hover {
+      border-color: var(--border-medium);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+
+    .anatomy-btn[aria-pressed="true"] {
+      border-color: rgba(35, 88, 245, 0.45);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F2F6FF 100%);
+      box-shadow: 0 0 0 3px rgba(35, 88, 245, 0.10), var(--shadow-sm);
+    }
+
+    .anatomy-btn strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.07rem;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+
+    .anatomy-btn span {
+      display: block;
+      font-size: 0.91rem;
+      color: var(--ink-secondary);
+      line-height: 1.54;
+    }
+
+    .anatomy-board {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-md), var(--inner-highlight);
+    }
+
+    .anatomy-board-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+    }
+
+    .anatomy-board-head strong {
+      color: var(--ink-primary);
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+    }
+
+    .anatomy-callout {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-left: 3.5px solid var(--signal-cobalt);
+      color: var(--ink-primary);
+      font-size: 0.93rem;
+      line-height: 1.58;
+      margin-top: 18px;
+    }
+
+    .df-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .df-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-code);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.84rem;
+      background: var(--bg-surface);
+    }
+
+    .df-table th,
+    .df-table td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(11, 22, 40, 0.07);
+      border-right: 1px solid rgba(11, 22, 40, 0.05);
+      white-space: nowrap;
+      transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .df-table th:last-child,
+    .df-table td:last-child {
+      border-right: none;
+    }
+
+    .df-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .df-table thead th {
+      background: #F4F7FC;
+      color: var(--ink-secondary);
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .df-idx {
+      background: #F9FBFE;
+      color: var(--ink-muted);
+      font-weight: 600;
+      width: 46px;
+      text-align: center !important;
+    }
+
+    .anatomy-board[data-focus="dataframe"] .df-table {
+      box-shadow: inset 0 0 0 2.5px var(--signal-cobalt);
+    }
+    .anatomy-board[data-focus="dataframe"] .df-table td,
+    .anatomy-board[data-focus="dataframe"] .df-table th {
+      background-color: rgba(35, 88, 245, 0.055);
+    }
+
+    .anatomy-board[data-focus="series"] .col-price {
+      background-color: var(--signal-amber-soft) !important;
+      color: #8A4D00 !important;
+      font-weight: 600;
+    }
+
+    .anatomy-board[data-focus="row"] .row-highlight td {
+      background-color: var(--signal-emerald-soft) !important;
+      color: #065F46 !important;
+      font-weight: 600;
+    }
+
+    .anatomy-board[data-focus="index"] .df-idx {
+      background-color: var(--signal-violet-soft) !important;
+      color: var(--signal-violet) !important;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       Hands-On Interactive Pandas Workbench
+       ========================================================================== */
+    .lab-shell {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg), var(--inner-highlight);
+    }
+
+    .lab-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 24px 28px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FD 100%);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .lab-topbar h3 {
+      font-size: 1.42rem;
+      margin-bottom: 4px;
+    }
+
+    .lab-topbar p {
+      font-size: 0.94rem;
+    }
+
+    .lab-top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .lab-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 16px 28px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: #FAFBFD;
+    }
+
+    .recipe-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-size: 0.87rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .recipe-btn:hover:not(:disabled) {
+      border-color: rgba(35, 88, 245, 0.45);
+      color: var(--signal-cobalt);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .recipe-btn.is-done {
+      background: var(--signal-emerald-soft);
+      border-color: rgba(8, 130, 91, 0.34);
+      color: var(--signal-emerald);
+      box-shadow: none;
+    }
+
+    .recipe-btn.is-next {
+      border-color: var(--signal-cobalt);
+      background: var(--signal-cobalt-soft);
+      color: var(--signal-cobalt);
+      box-shadow: 0 0 0 3px rgba(35, 88, 245, 0.12);
+    }
+
+    .recipe-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .recipe-btn.is-done .recipe-step-num {
+      background: var(--signal-emerald);
+      color: #FFFFFF;
+    }
+
+    .recipe-btn.is-next .recipe-step-num {
+      background: var(--signal-cobalt);
+      color: #FFFFFF;
+    }
+
+    .lab-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.98fr);
+    }
+
+    .lab-table-pane {
+      padding: 24px 28px;
+      border-right: 1px solid var(--border-hairline);
+      background: #FFFFFF;
+    }
+
+    .lab-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .metric-chip {
+      padding: 8px 13px;
+      border-radius: var(--radius-xs);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-chip strong {
+      color: var(--ink-primary);
+      font-family: var(--font-code);
+      margin-left: 5px;
+    }
+
+    .metric-chip.is-warn {
+      background: var(--signal-crimson-soft);
+      border-color: rgba(201, 46, 66, 0.26);
+      color: var(--signal-crimson);
+    }
+
+    .metric-chip.is-warn strong {
+      color: var(--signal-crimson);
+    }
+
+    .metric-chip.is-ok {
+      background: var(--signal-emerald-soft);
+      border-color: rgba(8, 130, 91, 0.26);
+      color: var(--signal-emerald);
+    }
+
+    .metric-chip.is-ok strong {
+      color: var(--signal-emerald);
+    }
+
+    .cell-bad {
+      background: var(--signal-crimson-soft) !important;
+      color: var(--signal-crimson) !important;
+      font-weight: 600;
+    }
+
+    .cell-warn {
+      background: var(--signal-amber-soft) !important;
+      color: #9A5500 !important;
+      font-weight: 600;
+    }
+
+    .cell-fixed {
+      background: var(--signal-emerald-soft) !important;
+      color: var(--signal-emerald) !important;
+      font-weight: 600;
+      animation: cellPop 0.55s var(--ease-out);
+    }
+
+    .cell-new {
+      background: var(--signal-cobalt-soft) !important;
+      color: var(--signal-cobalt) !important;
+      font-weight: 600;
+      animation: cellPop 0.55s var(--ease-out);
+    }
+
+    @keyframes cellPop {
+      0% { transform: scale(0.95); opacity: 0.35; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .group-bar-track {
+      display: inline-block;
+      width: 112px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+
+    .group-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--signal-cobalt), var(--signal-emerald-bright));
+      transition: width 0.55s var(--ease-out);
+    }
+
+    .lab-code-pane {
+      padding: 24px 28px;
+      background: linear-gradient(180deg, #0B1A33 0%, #071224 100%);
+      color: var(--ink-on-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .lab-explain-box {
+      padding: 15px 17px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--border-dark);
+      border-left: 3.5px solid var(--signal-emerald-bright);
+    }
+
+    .lab-explain-box strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      margin-bottom: 5px;
+      color: #FFFFFF;
+    }
+
+    .lab-explain-box p {
+      font-size: 0.91rem;
+      color: var(--ink-on-dark-muted);
+      line-height: 1.58;
+    }
+
+    .ide-window {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-dark);
+      background: var(--bg-code);
+      box-shadow: 0 12px 28px rgba(2, 8, 20, 0.35);
+    }
+
+    .script-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--border-dark);
+      font-size: 0.8rem;
+      color: #93BAFA;
+      font-weight: 600;
+    }
+
+    .ide-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 10px;
+    }
+
+    .ide-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(168, 204, 255, 0.25);
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ink-on-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: var(--border-dark-bright);
+    }
+
+    .lab-script {
+      margin: 0;
+      padding: 16px;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: #DBEAFE;
+      overflow-x: auto;
+      min-height: 196px;
+    }
+
+    .script-line {
+      display: block;
+      padding: 2px 6px;
+      border-radius: 5px;
+      transition: background-color 0.25s ease;
+    }
+
+    .script-line.is-fresh {
+      background: rgba(36, 206, 151, 0.16);
+      box-shadow: inset 2.5px 0 0 var(--signal-emerald-bright);
+    }
+
+    /* ==========================================================================
+       Section 3: Data Engineering Prerequisites ("How Sunny Learned It")
+       ========================================================================== */
+    .prereq-section {
+      padding: 104px 0;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFE 100%);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .track-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding-left: 52px;
+    }
+
+    .track-list::before {
+      content: "";
+      position: absolute;
+      left: 19px;
+      top: 20px;
+      bottom: 24px;
+      width: 2.5px;
+      background: linear-gradient(
+        to bottom,
+        var(--signal-amber-bright) 0%,
+        var(--signal-cobalt) 35%,
+        var(--signal-emerald-bright) 70%,
+        var(--signal-violet-bright) 100%
+      );
+      border-radius: 999px;
+      opacity: 0.72;
+    }
+
+    .track-stop {
+      position: relative;
+      padding: 28px 30px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-sm), var(--inner-highlight);
+      transition: box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .track-stop:hover {
+      border-color: var(--border-medium);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stop-badge {
+      position: absolute;
+      left: -52px;
+      top: 26px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 4px 14px rgba(11, 22, 40, 0.22);
+    }
+
+    .stop-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .stop-title {
+      font-size: 1.44rem;
+      margin-bottom: 10px;
+    }
+
+    .stop-analogy {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 14px;
+    }
+
+    .stop-desc {
+      font-size: 0.97rem;
+      margin-bottom: 16px;
+      line-height: 1.66;
+    }
+
+    .learn-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink-secondary);
+      font-size: 0.92rem;
+    }
+
+    .learn-list li {
+      margin-bottom: 6px;
+    }
+
+    .learn-list code {
+      background: var(--bg-subtle);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.84em;
+      color: var(--ink-primary);
+    }
+
+    .mini-lab {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .mini-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .mini-tab {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      font-size: 0.83rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.18s ease;
+    }
+
+    .mini-tab:hover {
+      border-color: var(--border-medium);
+      color: var(--ink-primary);
+    }
+
+    .mini-tab[aria-selected="true"] {
+      background: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(11, 22, 40, 0.18);
+    }
+
+    .mini-code {
+      margin: 0 0 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-code);
+      border: 1px solid rgba(168, 204, 255, 0.12);
+      color: #E2EEFF;
+      font-size: 0.8rem;
+      line-height: 1.62;
+      overflow-x: auto;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .mini-note {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+    }
+
+    .size-bars {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .size-row {
+      display: grid;
+      grid-template-columns: 74px 1fr 56px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-secondary);
+    }
+
+    .size-track {
+      height: 9px;
+      border-radius: 999px;
+      background: #E2E8F4;
+      overflow: hidden;
+    }
+
+    .size-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s var(--ease-out);
+    }
+
+    .compare-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .compare-card {
+      background: var(--bg-code);
+      border: 1px solid rgba(168, 204, 255, 0.12);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      color: #E2EEFF;
+    }
+
+    .compare-card-title {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #82B1FF;
+      margin-bottom: 7px;
+    }
+
+    .compare-card pre {
+      margin: 0;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+
+    .tool-trio {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tool-row {
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .tool-row strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+
+    .tool-row span {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.52;
+    }
+
+    .tool-row code {
+      background: var(--bg-subtle);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.84em;
+      color: var(--ink-primary);
+    }
+
+    .trap-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .trap-btn {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-xs);
+      transition: all 0.2s ease;
+    }
+
+    .trap-btn:hover {
+      border-color: rgba(201, 46, 66, 0.42);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .trap-btn.is-revealed {
+      background: var(--signal-emerald-soft);
+      border-color: rgba(8, 130, 91, 0.35);
+      box-shadow: none;
+    }
+
+    .trap-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-code);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .trap-status {
+      font-family: var(--font-body);
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--signal-crimson-soft);
+      color: var(--signal-crimson);
+      flex-shrink: 0;
+    }
+
+    .trap-btn.is-revealed .trap-status {
+      background: rgba(8, 130, 91, 0.14);
+      color: var(--signal-emerald);
+    }
+
+    .trap-answer {
+      display: none;
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(8, 130, 91, 0.18);
+      font-size: 0.86rem;
+      color: var(--ink-primary);
+      line-height: 1.54;
+    }
+
+    .trap-btn.is-revealed .trap-answer {
+      display: block;
+    }
+
+    /* ==========================================================================
+       Section 4: Interactive Scale Dial ("When Sunny's Bakery Grows")
+       ========================================================================== */
+    .scale-shell {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      padding: 34px;
+      box-shadow: var(--shadow-lg), var(--inner-highlight);
+    }
+
+    .scale-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .scale-slider-wrap {
+      margin-bottom: 30px;
+    }
+
+    .scale-range {
+      width: 100%;
+      height: 10px;
+      -webkit-appearance: none;
+      appearance: none;
+      border-radius: 999px;
+      background: linear-gradient(
+        to right,
+        var(--signal-emerald-bright) 0%,
+        var(--signal-cobalt) 35%,
+        var(--signal-amber-bright) 68%,
+        var(--signal-violet) 100%
+      );
+      outline: none;
+      cursor: pointer;
+      box-shadow: inset 0 1px 2px rgba(11, 22, 40, 0.18);
+    }
+
+    .scale-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid var(--ink-primary);
+      box-shadow: 0 4px 14px rgba(11, 22, 40, 0.28);
+      transition: transform 0.16s var(--ease-spring);
+    }
+
+    .scale-range::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    .scale-ticks {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .scale-output {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: center;
+      padding: 26px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .scale-tool-name {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+    }
+
+    .scale-analogy {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--signal-cobalt);
+      margin-bottom: 10px;
+    }
+
+    .ram-gauge-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ram-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ram-meter {
+      height: 14px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      margin-bottom: 13px;
+    }
+
+    .ram-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.42s var(--ease-out), background-color 0.3s ease;
+    }
+
+    .ram-verdict {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      line-height: 1.54;
+    }
+
+    /* ==========================================================================
+       Section 5: Starter Plan + Click-to-Copy Pocket Sheet
+       ========================================================================== */
+    .finish-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .week-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .week-item {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-xs);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .week-item:hover {
+      border-color: var(--border-medium);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .week-tag {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--signal-cobalt);
+      padding-top: 2px;
+    }
+
+    .week-item h4 {
+      font-size: 1.06rem;
+      margin-bottom: 5px;
+    }
+
+    .week-item p {
+      font-size: 0.91rem;
+      line-height: 1.58;
+    }
+
+    .cheat-box {
+      background: linear-gradient(180deg, #0D1E3A 0%, #071224 100%);
+      color: var(--ink-on-dark);
+      border: 1px solid rgba(168, 204, 255, 0.18);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-stage);
+    }
+
+    .cheat-box h3 {
+      color: #FFFFFF;
+      font-size: 1.38rem;
+      margin-bottom: 6px;
+    }
+
+    .cheat-box > p {
+      color: var(--ink-on-dark-muted);
+      font-size: 0.91rem;
+      margin-bottom: 20px;
+    }
+
+    .cheat-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .cheat-row {
+      width: 100%;
+      text-align: left;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border-dark);
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
+    }
+
+    .cheat-row:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(111, 193, 255, 0.42);
+      transform: translateX(2px);
+    }
+
+    .cheat-row code {
+      font-size: 0.8rem;
+      color: #7ED4FF;
+    }
+
+    .cheat-row .cheat-desc {
+      font-size: 0.84rem;
+      color: var(--ink-on-dark-muted);
+    }
+
+    .cheat-copy-tag {
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #A9C2E3;
+      white-space: nowrap;
+    }
+
+    .cheat-row.is-copied .cheat-copy-tag {
+      background: rgba(36, 206, 151, 0.22);
+      color: #8FF0CF;
+    }
+
+    .site-footer {
+      padding: 44px 0 60px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* ==========================================================================
+       Responsive Breakpoints
+       ========================================================================== */
+    @media (max-width: 1020px) {
+      .hero-grid,
+      .prologue-grid,
+      .stage-narration,
+      .anatomy-grid,
+      .lab-workspace,
+      .stop-grid,
+      .scale-output,
+      .finish-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lab-table-pane {
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .act-tabs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .nav-cta {
+        display: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      .site-nav {
+        display: none;
+      }
+
+      .hero {
+        padding: 48px 0 48px;
+      }
+
+      .prologue-box {
+        padding: 24px 20px;
+      }
+
+      .content-section,
+      .prereq-section,
+      .story-section {
+        padding: 72px 0;
+      }
+
+      .act-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .compare-two,
+      .cheat-row {
+        grid-template-columns: 1fr;
+      }
+
+      .track-list {
+        padding-left: 36px;
+      }
+
+      .stop-badge {
+        left: -36px;
+        width: 30px;
+        height: 30px;
+        font-size: 0.84rem;
+      }
+
+      .track-list::before {
+        left: 13px;
+      }
+
+      .track-stop,
+      .scale-shell {
+        padding: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       Header & Floating Pill Navigation
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandBg" x1="0" y1="0" x2="32" y2="32">
+              <stop offset="0%" stop-color="#1A325C" />
+              <stop offset="100%" stop-color="#081427" />
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="url(#brandBg)" stroke="rgba(255,255,255,0.16)" />
+          <rect x="7" y="8" width="18" height="3.8" rx="1.9" fill="#F4AD3D" />
+          <rect x="7" y="14.1" width="11" height="3.8" rx="1.9" fill="#24CE97" />
+          <rect x="20" y="14.1" width="5" height="3.8" rx="1.9" fill="#5C95FF" />
+          <rect x="7" y="20.2" width="18" height="3.8" rx="1.9" fill="#FFFFFF" />
+        </svg>
+        <span>Data Kitchen</span>
+      </a>
+      <nav class="site-nav" aria-label="Story chapters">
+        <a href="#prologue" data-nav="prologue">Start here</a>
+        <a href="#story" data-nav="story">The story</a>
+        <a href="#pandas" data-nav="pandas">Try Pandas</a>
+        <a href="#prerequisites" data-nav="prerequisites">Prerequisites</a>
+        <a href="#scale" data-nav="scale">Big scale</a>
+      </nav>
+      <a href="#story" class="nav-cta" id="navStartStory">Play story</a>
+    </div>
+    <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+  </header>
+
+  <main id="top">
+
+    <!-- ====================================================================
+         Opening Hero — Pure Everyday Layman Story (ZERO Jargon on Screen 1!)
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">Meet Sunny. She runs a bakery—not a tech company.</h1>
+          <p class="hero-lead">
+            Every night after closing, Sunny dumps out crumpled receipts from her three bakery vans, phone orders from customers, and scribbled café notes. She only wants one simple answer before sunrise: how many croissants should she bake tomorrow so she never runs out—or wastes dough?
+          </p>
+          <p class="hero-reassure">
+            If that everyday puzzle makes sense to you, you already understand the heart of Data Engineering. Let’s walk through Sunny’s story from scratch—zero coding background needed.
+          </p>
+          <div class="hero-actions">
+            <a href="#story" class="btn btn-primary" id="heroStartStory">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.2 2.8a.9.9 0 0 1 1.35-.78l7.6 4.7a.9.9 0 0 1 0 1.54l-7.6 4.7A.9.9 0 0 1 4.2 12.2V2.8Z"/></svg>
+              Start Sunny’s animated story
+            </a>
+            <a href="#prologue" class="btn btn-secondary">Read the 1-minute basics first</a>
+          </div>
+          <div class="hero-promise">
+            <span><span class="dot dot-amber"></span>No tech jargon first</span>
+            <span><span class="dot dot-emerald"></span>6-act animated story</span>
+            <span><span class="dot dot-cobalt"></span>Hands-on practice built in</span>
+          </div>
+        </div>
+
+        <!-- Everyday Bakery Visual (ZERO code terms, pure human story!) -->
+        <div class="hero-kinetic-outer" aria-label="Animated overview showing Sunny's messy evening notes turning into a clear morning baking decision">
+          <div class="hero-kinetic">
+            <div class="hero-kinetic-bar">
+              <span>Sunny’s everyday bakery puzzle</span>
+              <span class="live-pill">Story preview</span>
+            </div>
+            <svg class="hero-svg" viewBox="0 0 520 264" fill="none" role="img" aria-label="Animated diagram showing paper receipts, phone messages, and coffee shop notes flowing through a smart helper into a clear morning baking plan">
+              <defs>
+                <path id="heroBeltPath" d="M 122 130 L 314 130" />
+                <linearGradient id="heroCardGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#173158" />
+                  <stop offset="100%" stop-color="#0E203C" />
+                </linearGradient>
+                <linearGradient id="heroRingGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2B67FF" />
+                  <stop offset="100%" stop-color="#143A96" />
+                </linearGradient>
+                <filter id="heroSoftGlow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <rect x="0" y="0" width="520" height="264" rx="12" fill="#071326" />
+              <line x1="0" y1="130" x2="520" y2="130" stroke="rgba(168,204,255,0.06)" />
+
+              <!-- Conveyor Track -->
+              <line x1="118" y1="130" x2="322" y2="130" stroke="#1B3660" stroke-width="14" stroke-linecap="round" />
+              <line x1="118" y1="130" x2="322" y2="130" stroke="#5C95FF" stroke-width="2.5" stroke-dasharray="8 8" class="anim-belt-slow" />
+
+              <!-- Left: Messy Real-Life Paperwork -->
+              <g>
+                <rect x="14" y="34" width="120" height="186" rx="12" fill="url(#heroCardGrad)" stroke="rgba(244, 173, 61, 0.48)" stroke-width="1.4" />
+                <text x="74" y="57" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="12" font-weight="700" fill="#FBD38D">9 PM paperwork</text>
+
+                <rect x="24" y="70" width="100" height="38" rx="7" fill="rgba(255,255,255,0.05)" stroke="rgba(244,173,61,0.35)" />
+                <text x="33" y="86" font-family="Plus Jakarta Sans, sans-serif" font-size="9.6" font-weight="600" fill="#F3F7FF">Paper receipts</text>
+                <text x="33" y="100" font-family="Plus Jakarta Sans, sans-serif" font-size="8.6" fill="#F4AD3D">from 3 vans</text>
+
+                <rect x="24" y="116" width="100" height="38" rx="7" fill="rgba(255,98,117,0.12)" stroke="rgba(255,98,117,0.52)" />
+                <text x="33" y="132" font-family="Plus Jakarta Sans, sans-serif" font-size="9.6" font-weight="600" fill="#FF9AA5">Missing prices</text>
+                <text x="33" y="146" font-family="Plus Jakarta Sans, sans-serif" font-size="8.6" fill="#FF6275">&amp; double taps</text>
+
+                <rect x="24" y="162" width="100" height="38" rx="7" fill="rgba(154,134,255,0.10)" stroke="rgba(154,134,255,0.45)" />
+                <text x="33" y="178" font-family="Plus Jakarta Sans, sans-serif" font-size="9.6" font-weight="600" fill="#EDE9FE">Phone orders</text>
+                <text x="33" y="192" font-family="Plus Jakarta Sans, sans-serif" font-size="8.6" fill="#B5A4FF">&amp; cafe emails</text>
+              </g>
+
+              <!-- Travelling Everyday Notes -->
+              <g>
+                <rect x="-15" y="-11" width="30" height="22" rx="6" fill="#F4AD3D" stroke="#071326" stroke-width="1.5" />
+                <line x1="-8" y1="-3" x2="8" y2="-3" stroke="#071326" stroke-width="1.6" />
+                <line x1="-8" y1="3" x2="4" y2="3" stroke="#071326" stroke-width="1.6" />
+                <animateMotion dur="3.4s" repeatCount="indefinite" begin="0s">
+                  <mpath href="#heroBeltPath" />
+                </animateMotion>
+              </g>
+              <g>
+                <rect x="-15" y="-11" width="30" height="22" rx="6" fill="#24CE97" stroke="#071326" stroke-width="1.5" />
+                <path d="M -5 0 L -1 4 L 6 -4" stroke="#062E22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                <animateMotion dur="3.4s" repeatCount="indefinite" begin="1.7s">
+                  <mpath href="#heroBeltPath" />
+                </animateMotion>
+              </g>
+
+              <!-- Center: Automated Sorting Helper -->
+              <g transform="translate(226, 130)">
+                <circle r="48" fill="rgba(35, 88, 245, 0.16)" filter="url(#heroSoftGlow)" />
+                <circle r="44" fill="url(#heroRingGrad)" stroke="rgba(168, 204, 255, 0.45)" stroke-width="1.5" />
+                <circle r="36" fill="none" stroke="#85B8FF" stroke-width="2" stroke-dasharray="9 6" class="anim-belt-slow" />
+                <text x="0" y="-4" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">Smart</text>
+                <text x="0" y="12" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="13" font-weight="800" fill="#CFE2FF">helper</text>
+              </g>
+
+              <!-- Right: Clear 7 AM Bakery Decision -->
+              <g>
+                <rect x="316" y="34" width="190" height="186" rx="12" fill="url(#heroCardGrad)" stroke="rgba(36, 206, 151, 0.52)" stroke-width="1.5" />
+                <rect x="316" y="34" width="190" height="33" rx="11" fill="rgba(36, 206, 151, 0.16)" />
+                <text x="411" y="55" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="12" font-weight="700" fill="#8FF0CF">7 AM baking plan</text>
+
+                <text x="331" y="88" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" fill="#7D99C2">NEIGHBORHOOD</text>
+                <text x="492" y="88" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" fill="#7D99C2">SOLD</text>
+                <line x1="330" y1="95" x2="492" y2="95" stroke="rgba(168,204,255,0.16)" />
+
+                <text x="331" y="117" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="#F3F7FF">Riverside</text>
+                <text x="492" y="117" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#24CE97">$525</text>
+                <line x1="330" y1="127" x2="492" y2="127" stroke="rgba(168,204,255,0.08)" />
+
+                <text x="331" y="148" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="#F3F7FF">Downtown</text>
+                <text x="492" y="148" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#6FC1FF">$410</text>
+                <line x1="330" y1="158" x2="492" y2="158" stroke="rgba(168,204,255,0.08)" />
+
+                <text x="331" y="179" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="#F3F7FF">Midtown</text>
+                <text x="492" y="179" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#FCD382">$290</text>
+
+                <rect x="330" y="191" width="162" height="19" rx="5" fill="rgba(35, 88, 245, 0.26)" stroke="rgba(110, 162, 255, 0.38)" />
+                <text x="411" y="204" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.2" font-weight="600" fill="#CFE2FF">Bake +35 croissants for Riverside</text>
+              </g>
+
+              <text x="74" y="244" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#FBD38D">Messy facts</text>
+              <text x="226" y="244" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#82B1FF">Clean &amp; organize</text>
+              <text x="411" y="244" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#8FF0CF">Clear morning choice</text>
+            </svg>
+            <p class="hero-kinetic-caption">
+              Big companies like Spotify, Uber, and hospitals solve this exact same puzzle every night—just with millions of receipts instead of hundreds.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Prologue: 1-Minute Plain-English Foundation (Before the Tech Words!)
+         ==================================================================== -->
+    <section class="prologue-section" id="prologue" aria-labelledby="prologueHeading">
+      <div class="container">
+        <div class="prologue-box">
+          <div class="prologue-head">
+            <h2 id="prologueHeading">Before we start the story: three words in plain English</h2>
+            <p>
+              Tech people love fancy names for very simple everyday things. Once you see what these three words actually mean, the rest of the page will feel effortless.
+            </p>
+          </div>
+          <div class="prologue-grid">
+            <div class="prologue-item">
+              <div class="prologue-icon" style="background: var(--signal-amber-soft); color: var(--signal-amber);" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+              </div>
+              <h3>What is "Data"?</h3>
+              <p>
+                Just written-down facts. Every coffee receipt in your pocket is a tiny piece of data: what you bought, what time, and how much you paid. Put thousands of receipts in rows and you have a dataset.
+              </p>
+              <span class="prologue-reveal">Everyday twin: A box of store receipts</span>
+            </div>
+
+            <div class="prologue-item">
+              <div class="prologue-icon" style="background: var(--signal-cobalt-soft); color: var(--signal-cobalt);" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              </div>
+              <h3>What is a "Data Engineer"?</h3>
+              <p>
+                Think of the people who build city water pipes and filters. You don’t walk to a river with buckets every morning—you turn a tap and clean water pours out. Data engineers build reliable pipes and filters so clean facts pour out every morning.
+              </p>
+              <span class="prologue-reveal">Everyday twin: The plumber &amp; filter builder</span>
+            </div>
+
+            <div class="prologue-item">
+              <div class="prologue-icon" style="background: var(--signal-emerald-soft); color: var(--signal-emerald);" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+              </div>
+              <h3>What is "Pandas"?</h3>
+              <p>
+                Picture Excel, except instead of clicking buttons for an hour every night—and watching your computer freeze—you write a 5-step recipe once. Press play, and Pandas cleans a million rows in a blink.
+              </p>
+              <span class="prologue-reveal">Everyday twin: An autopilot super-spreadsheet</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Chapter 1: 6-Act Animated Story Cinema ("Sunny's Bakery Journey")
+         ==================================================================== -->
+    <section class="story-section" id="story" aria-labelledby="storyHeading">
+      <div class="container">
+        <div class="story-header">
+          <div>
+            <h2 id="storyHeading">Watch Sunny’s whole journey unfold</h2>
+            <p class="story-intro">
+              Press play to follow Sunny from a tired 9 PM baker drowning in receipts to waking up at 7 AM with an automated data system. Want zero code on screen while you watch? Toggle Plain Story Mode.
+            </p>
+          </div>
+          <div class="story-controls">
+            <button type="button" class="btn btn-stage-primary" id="storyPlayBtn">
+              <svg id="storyPlayIcon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.2 2.8a.9.9 0 0 1 1.35-.78l7.6 4.7a.9.9 0 0 1 0 1.54l-7.6 4.7A.9.9 0 0 1 4.2 12.2V2.8Z"/></svg>
+              <span id="storyPlayLabel">Play full story</span>
+            </button>
+            <button type="button" class="btn btn-stage" id="storyPrevBtn">Previous</button>
+            <button type="button" class="btn btn-stage" id="storyNextBtn">Next act</button>
+            <button type="button" class="btn btn-stage" id="storyLaymanToggle" aria-pressed="false">Hide code (story only)</button>
+          </div>
+        </div>
+
+        <!-- 6 Sequential Story Acts (Starts from pure Layman Act 1!) -->
+        <div class="act-tabs" role="tablist" aria-label="Story acts">
+          <button type="button" class="act-tab" role="tab" aria-selected="true" data-act="0">
+            <span class="act-num">Act 1</span>
+            <span class="act-name">The baker’s headache</span>
+            <span class="act-progress-bar"></span>
+          </button>
+          <button type="button" class="act-tab" role="tab" aria-selected="false" data-act="1">
+            <span class="act-num">Act 2</span>
+            <span class="act-name">One safe basket</span>
+            <span class="act-progress-bar"></span>
+          </button>
+          <button type="button" class="act-tab" role="tab" aria-selected="false" data-act="2">
+            <span class="act-num">Act 3</span>
+            <span class="act-name">Hidden mistakes</span>
+            <span class="act-progress-bar"></span>
+          </button>
+          <button type="button" class="act-tab" role="tab" aria-selected="false" data-act="3">
+            <span class="act-num">Act 4</span>
+            <span class="act-name">Pandas prep belt</span>
+            <span class="act-progress-bar"></span>
+          </button>
+          <button type="button" class="act-tab" role="tab" aria-selected="false" data-act="4">
+            <span class="act-num">Act 5</span>
+            <span class="act-name">Vacuum pantry</span>
+            <span class="act-progress-bar"></span>
+          </button>
+          <button type="button" class="act-tab" role="tab" aria-selected="false" data-act="5">
+            <span class="act-num">Act 6</span>
+            <span class="act-name">7 AM victory</span>
+            <span class="act-progress-bar"></span>
+          </button>
+        </div>
+
+        <!-- Diorama Stage + Story Clock + Synchronized Narration -->
+        <div class="stage-frame">
+          <div class="stage-topbar">
+            <div class="stage-clock-wrap">
+              <span class="stage-clock-pill" id="stageTime">9:00 PM</span>
+              <span id="stageSceneLabel">Closing time at Sunny’s kitchen</span>
+            </div>
+            <span class="stage-quote" id="stageQuote">“Why am I still adding up receipts at 11 PM?”</span>
+          </div>
+
+          <div class="stage-canvas-wrap">
+            <svg class="stage-svg" viewBox="0 0 960 400" fill="none" role="img" aria-labelledby="stageSvgTitle">
+              <title id="stageSvgTitle">Six-act animated story following Sunny's bakery from manual evening paperwork to an automated morning data pipeline</title>
+              <defs>
+                <!-- Motion Paths -->
+                <path id="a0SlipLeft" d="M 164 160 C 260 150, 320 205, 420 228" />
+                <path id="a0SlipRight" d="M 790 155 C 700 155, 640 205, 540 228" />
+
+                <path id="a1PathTop" d="M 248 92 C 390 92, 470 175, 622 184" />
+                <path id="a1PathMid" d="M 248 200 L 622 200" />
+                <path id="a1PathBot" d="M 248 308 C 390 308, 470 225, 622 216" />
+
+                <path id="a3BeltLeft" d="M 55 242 L 222 242" />
+                <path id="a3BeltMid" d="M 222 242 L 478 242" />
+                <path id="a3BeltRight" d="M 478 242 L 690 242" />
+                <path id="a3MenuDrop" d="M 478 88 L 478 228" />
+
+                <path id="a4CubePath" d="M 562 214 L 725 214" />
+                <path id="a5LoopPath" d="M 122 152 L 392 152 L 392 288 L 122 288 Z" />
+
+                <!-- Precision Surface Gradients & Lighting -->
+                <linearGradient id="panelGlass" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#17325C" />
+                  <stop offset="100%" stop-color="#0E203D" />
+                </linearGradient>
+
+                <linearGradient id="panelDeep" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#13294D" />
+                  <stop offset="100%" stop-color="#0B1931" />
+                </linearGradient>
+
+                <linearGradient id="warmLamp" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#F8C864" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#F8C864" stop-opacity="0" />
+                </linearGradient>
+
+                <linearGradient id="scanGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#FF6275" stop-opacity="0" />
+                  <stop offset="50%" stop-color="#FF6275" stop-opacity="0.46" />
+                  <stop offset="100%" stop-color="#FF6275" stop-opacity="0" />
+                </linearGradient>
+
+                <linearGradient id="scrubGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#24CE97" stop-opacity="0.58" />
+                  <stop offset="100%" stop-color="#24CE97" stop-opacity="0.06" />
+                </linearGradient>
+
+                <linearGradient id="warehouseGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#13345C" />
+                  <stop offset="50%" stop-color="#1F4B7E" />
+                  <stop offset="100%" stop-color="#102C4E" />
+                </linearGradient>
+
+                <linearGradient id="dashBarGreen" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#24CE97" />
+                  <stop offset="100%" stop-color="#08825B" />
+                </linearGradient>
+
+                <linearGradient id="dashBarBlue" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#5B95FF" />
+                  <stop offset="100%" stop-color="#2358F5" />
+                </linearGradient>
+
+                <linearGradient id="dashBarAmber" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#F8BF59" />
+                  <stop offset="100%" stop-color="#D9820B" />
+                </linearGradient>
+
+                <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+
+                <filter id="cardDrop" x="-10%" y="-10%" width="120%" height="130%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#020814" flood-opacity="0.42" />
+                </filter>
+              </defs>
+
+              <!-- ============================================================
+                   ACT 1 (INDEX 0): THE BAKER'S HEADACHE — PURE LAYMAN STORY
+                   ============================================================ -->
+              <g class="story-act-group is-active" data-act-scene="0">
+                <!-- Warm Evening Kitchen Window + Crescent Moon -->
+                <rect x="48" y="34" width="144" height="106" rx="12" fill="#0B1D3B" stroke="rgba(168,204,255,0.28)" stroke-width="1.6" />
+                <line x1="120" y1="34" x2="120" y2="140" stroke="rgba(168,204,255,0.2)" />
+                <line x1="48" y1="87" x2="192" y2="87" stroke="rgba(168,204,255,0.2)" />
+                <circle cx="84" cy="60" r="11" fill="#FCD382" />
+                <circle cx="89" cy="57" r="9.5" fill="#0B1D3B" />
+                <circle cx="156" cy="56" r="2" fill="#E2EEFF" />
+                <circle cx="170" cy="70" r="1.6" fill="#E2EEFF" />
+                <circle cx="144" cy="74" r="1.4" fill="#9CB6DA" />
+
+                <!-- Ticking Late-Night Wall Clock -->
+                <g transform="translate(866, 78)">
+                  <circle r="32" fill="#13294D" stroke="#F4AD3D" stroke-width="2.2" />
+                  <circle r="3" fill="#FFFFFF" />
+                  <line x1="0" y1="0" x2="0" y2="-16" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round">
+                    <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="12s" repeatCount="indefinite" />
+                  </line>
+                  <line x1="0" y1="0" x2="-10" y2="6" stroke="#F4AD3D" stroke-width="2.5" stroke-linecap="round" />
+                  <text x="0" y="50" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="#FCD382">2 hrs every night</text>
+                </g>
+
+                <!-- Overhead Warm Desk Lamp Cone -->
+                <polygon points="452,48 508,48 638,312 322,312" fill="url(#warmLamp)" />
+                <path d="M 442 48 Q 480 26 518 48 Z" fill="#F4AD3D" />
+
+                <!-- Floating Question Thought Bubble Above Sunny's Desk -->
+                <g class="anim-float" filter="url(#cardDrop)">
+                  <rect x="292" y="64" width="376" height="72" rx="36" fill="#FFFFFF" stroke="#5C95FF" stroke-width="2" />
+                  <text x="480" y="96" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="17" font-weight="800" fill="#0B1628">“How many croissants for tomorrow?”</text>
+                  <text x="480" y="118" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="#3E506B">Bake too few = lost customers. Too many = wasted food.</text>
+                </g>
+
+                <!-- Dotted Arcs Showing Messy Notes Piling onto Sunny's Counter -->
+                <use href="#a0SlipLeft" stroke="rgba(244,173,61,0.35)" stroke-width="2" stroke-dasharray="6 6" class="anim-belt-slow" />
+                <use href="#a0SlipRight" stroke="rgba(154,134,255,0.35)" stroke-width="2" stroke-dasharray="6 6" class="anim-belt-slow" />
+
+                <!-- Left Messy Pile: Crumpled Van Receipts -->
+                <g class="anim-float-alt" filter="url(#cardDrop)">
+                  <rect x="52" y="176" width="194" height="96" rx="14" fill="url(#panelGlass)" stroke="rgba(244,173,61,0.72)" stroke-width="1.6" />
+                  <text x="72" y="206" font-family="Bricolage Grotesque, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Driver paper slips</text>
+                  <text x="72" y="229" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#FCD382">“4 croissants... forgot price”</text>
+                  <text x="72" y="250" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#9CB6DA">Crumpled, stained, out of order</text>
+                </g>
+
+                <!-- Right Messy Pile: Phone Orders & Emails -->
+                <g class="anim-float" filter="url(#cardDrop)">
+                  <rect x="714" y="176" width="194" height="96" rx="14" fill="url(#panelGlass)" stroke="rgba(154,134,255,0.72)" stroke-width="1.6" />
+                  <text x="734" y="206" font-family="Bricolage Grotesque, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Phone &amp; email orders</text>
+                  <text x="734" y="229" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#DDD6FE">“Sent order twice by mistake!”</text>
+                  <text x="734" y="250" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#9CB6DA">Different formats every day</text>
+                </g>
+
+                <!-- Animated Flying Paper Slips Into the Center Counter -->
+                <g>
+                  <rect x="-14" y="-9" width="28" height="18" rx="4" fill="#F4AD3D" />
+                  <animateMotion dur="3.1s" repeatCount="indefinite"><mpath href="#a0SlipLeft" /></animateMotion>
+                </g>
+                <g>
+                  <rect x="-14" y="-9" width="28" height="18" rx="4" fill="#9A86FF" />
+                  <animateMotion dur="3.1s" repeatCount="indefinite" begin="1.2s"><mpath href="#a0SlipRight" /></animateMotion>
+                </g>
+
+                <!-- Center Bakery Counter + Overloaded Manual Notebook & Calculator -->
+                <rect x="278" y="302" width="404" height="18" rx="9" fill="#2A4A7A" />
+                <g filter="url(#cardDrop)">
+                  <rect x="336" y="182" width="288" height="124" rx="16" fill="url(#panelDeep)" stroke="rgba(255,98,117,0.65)" stroke-width="1.8" />
+                </g>
+                <!-- Illustrated Open Notebook + Calculator -->
+                <rect x="360" y="204" width="124" height="80" rx="8" fill="#FFFBEB" />
+                <line x1="422" y1="204" x2="422" y2="284" stroke="#E2D6B5" stroke-width="2" />
+                <line x1="370" y1="224" x2="412" y2="224" stroke="#94A3B8" stroke-width="2" />
+                <line x1="370" y1="238" x2="408" y2="238" stroke="#94A3B8" stroke-width="2" />
+                <line x1="370" y1="252" x2="414" y2="252" stroke="#C92E42" stroke-width="2.2" />
+                <line x1="432" y1="224" x2="472" y2="224" stroke="#94A3B8" stroke-width="2" />
+                <line x1="432" y1="238" x2="466" y2="238" stroke="#C92E42" stroke-width="2.2" />
+                <text x="452" y="268" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#C92E42">???</text>
+
+                <!-- Mini Calculator -->
+                <rect x="506" y="204" width="96" height="80" rx="9" fill="#1C365E" stroke="rgba(168,204,255,0.35)" />
+                <rect x="516" y="214" width="76" height="22" rx="4" fill="#3B1A2B" />
+                <text x="584" y="229" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FF9AA5">ERR!</text>
+                <rect x="518" y="244" width="16" height="12" rx="3" fill="#365A8E" />
+                <rect x="540" y="244" width="16" height="12" rx="3" fill="#365A8E" />
+                <rect x="562" y="244" width="28" height="12" rx="3" fill="#F4AD3D" />
+                <rect x="518" y="262" width="16" height="12" rx="3" fill="#365A8E" />
+                <rect x="540" y="262" width="16" height="12" rx="3" fill="#365A8E" />
+                <rect x="562" y="262" width="28" height="12" rx="3" fill="#24CE97" />
+
+                <!-- Bottom Story Caption -->
+                <text x="480" y="352" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Doing it by hand works for 10 receipts—not 1,400.</text>
+                <text x="480" y="373" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" fill="#9CB6DA">Next act: Sunny stops guessing and gathers every order into one safe basket.</text>
+              </g>
+
+              <!-- ============================================================
+                   ACT 2 (INDEX 1): ONE SAFE BASKET (EXTRACT & RAW DATA LAKE)
+                   ============================================================ -->
+              <g class="story-act-group" data-act-scene="1">
+                <use href="#a1PathTop" stroke="#19345E" stroke-width="11" stroke-linecap="round" />
+                <use href="#a1PathTop" stroke="#F4AD3D" stroke-width="2.5" stroke-dasharray="10 10" class="anim-belt" />
+
+                <use href="#a1PathMid" stroke="#19345E" stroke-width="11" stroke-linecap="round" />
+                <use href="#a1PathMid" stroke="#9A86FF" stroke-width="2.5" stroke-dasharray="10 10" class="anim-belt" />
+
+                <use href="#a1PathBot" stroke="#19345E" stroke-width="11" stroke-linecap="round" />
+                <use href="#a1PathBot" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="10 10" class="anim-belt" />
+
+                <!-- Source 1: Bakery Van (CSV) -->
+                <g class="anim-van" filter="url(#cardDrop)">
+                  <rect x="44" y="48" width="206" height="86" rx="14" fill="url(#panelGlass)" stroke="rgba(244, 173, 61, 0.72)" stroke-width="1.6" />
+                  <rect x="64" y="72" width="46" height="28" rx="6" fill="#F4AD3D" />
+                  <rect x="94" y="78" width="12" height="10" rx="2" fill="#0B1931" />
+                  <circle cx="75" cy="103" r="6" fill="#081427" stroke="#F8FAFC" stroke-width="2" />
+                  <circle cx="99" cy="103" r="6" fill="#081427" stroke="#F8FAFC" stroke-width="2" />
+                  <text x="124" y="84" font-family="Bricolage Grotesque, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Bakery vans</text>
+                  <text x="124" y="104" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#FCD382">register.csv</text>
+                </g>
+
+                <!-- Source 2: Mobile App (JSON) -->
+                <g filter="url(#cardDrop)">
+                  <rect x="44" y="156" width="206" height="86" rx="14" fill="url(#panelGlass)" stroke="rgba(154, 134, 255, 0.72)" stroke-width="1.6" />
+                  <rect x="70" y="172" width="32" height="52" rx="6" fill="#091529" stroke="#9A86FF" stroke-width="1.8" />
+                  <circle cx="86" cy="216" r="2.5" fill="#9A86FF" />
+                  <text x="86" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#C4B5FD">{ }</text>
+                  <text x="124" y="193" font-family="Bricolage Grotesque, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Mobile app</text>
+                  <text x="124" y="213" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#C4B5FD">orders.json</text>
+                </g>
+
+                <!-- Source 3: Wholesale Sheet (Excel) -->
+                <g filter="url(#cardDrop)">
+                  <rect x="44" y="264" width="206" height="86" rx="14" fill="url(#panelGlass)" stroke="rgba(56, 189, 248, 0.72)" stroke-width="1.6" />
+                  <rect x="65" y="282" width="42" height="46" rx="6" fill="#091529" stroke="#38BDF8" stroke-width="1.8" />
+                  <line x1="65" y1="297" x2="107" y2="297" stroke="#38BDF8" stroke-width="1.5" />
+                  <line x1="65" y1="312" x2="107" y2="312" stroke="#38BDF8" stroke-width="1.5" />
+                  <line x1="86" y1="282" x2="86" y2="328" stroke="#38BDF8" stroke-width="1.5" />
+                  <text x="124" y="301" font-family="Bricolage Grotesque, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Cafe wholesale</text>
+                  <text x="124" y="321" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#7DD3FC">invoices.xlsx</text>
+                </g>
+
+                <!-- Animated Incoming Packets -->
+                <g>
+                  <rect x="-22" y="-12" width="44" height="24" rx="6" fill="#F4AD3D" stroke="#081427" stroke-width="1.5" />
+                  <text x="0" y="4" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#081427">CSV</text>
+                  <animateMotion dur="2.9s" repeatCount="indefinite" begin="0s"><mpath href="#a1PathTop" /></animateMotion>
+                </g>
+                <g>
+                  <rect x="-22" y="-12" width="44" height="24" rx="6" fill="#F4AD3D" stroke="#081427" stroke-width="1.5" />
+                  <text x="0" y="4" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#081427">CSV</text>
+                  <animateMotion dur="2.9s" repeatCount="indefinite" begin="1.45s"><mpath href="#a1PathTop" /></animateMotion>
+                </g>
+
+                <g>
+                  <rect x="-24" y="-12" width="48" height="24" rx="6" fill="#7C63F5" stroke="#081427" stroke-width="1.5" />
+                  <text x="0" y="4" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#FFFFFF">JSON</text>
+                  <animateMotion dur="2.6s" repeatCount="indefinite" begin="0.3s"><mpath href="#a1PathMid" /></animateMotion>
+                </g>
+                <g>
+                  <rect x="-24" y="-12" width="48" height="24" rx="6" fill="#7C63F5" stroke="#081427" stroke-width="1.5" />
+                  <text x="0" y="4" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#FFFFFF">JSON</text>
+                  <animateMotion dur="2.6s" repeatCount="indefinite" begin="1.6s"><mpath href="#a1PathMid" /></animateMotion>
+                </g>
+
+                <g>
+                  <rect x="-24" y="-12" width="48" height="24" rx="6" fill="#38BDF8" stroke="#081427" stroke-width="1.5" />
+                  <text x="0" y="4" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#081427">XLSX</text>
+                  <animateMotion dur="3.1s" repeatCount="indefinite" begin="0.7s"><mpath href="#a1PathBot" /></animateMotion>
+                </g>
+
+                <!-- Funnel + Raw Landing Basket -->
+                <polygon points="596,158 632,175 632,225 596,242" fill="#1E3D6E" stroke="rgba(110, 162, 255, 0.55)" stroke-width="1.5" />
+                <g filter="url(#cardDrop)">
+                  <rect x="632" y="52" width="286" height="296" rx="18" fill="url(#panelDeep)" stroke="rgba(110, 162, 255, 0.52)" stroke-width="1.8" />
+                </g>
+                <text x="775" y="88" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">One safe raw basket</text>
+                <text x="775" y="109" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" fill="#9CB6DA">Engineers call this a Data Lake</text>
+
+                <g class="anim-float">
+                  <rect x="658" y="134" width="234" height="36" rx="8" fill="#17335E" stroke="rgba(244, 173, 61, 0.72)" stroke-width="1.4" transform="rotate(-1.5 775 152)" />
+                  <text x="670" y="156" font-family="JetBrains Mono, monospace" font-size="10.8" fill="#FDE68A">#1042  croissant  price: ???</text>
+
+                  <rect x="658" y="182" width="234" height="36" rx="8" fill="#17335E" stroke="rgba(154, 134, 255, 0.72)" stroke-width="1.4" transform="rotate(1.4 775 200)" />
+                  <text x="670" y="204" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#DDD6FE">{"id":1043,"qty":2,"van":"DT"}</text>
+
+                  <rect x="658" y="230" width="234" height="36" rx="8" fill="#17335E" stroke="rgba(56, 189, 248, 0.72)" stroke-width="1.4" transform="rotate(-1.1 775 248)" />
+                  <text x="670" y="252" font-family="JetBrains Mono, monospace" font-size="10.8" fill="#BAE6FD">Dec 7  muffin  qty: -3</text>
+                </g>
+
+                <rect x="670" y="294" width="210" height="34" rx="9" fill="rgba(244, 173, 61, 0.14)" stroke="rgba(244, 173, 61, 0.58)" />
+                <text x="775" y="315" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#FCD382">1,420 raw rows collected</text>
+              </g>
+
+              <!-- ============================================================
+                   ACT 3 (INDEX 2): HIDDEN MISTAKES (WHY RAW DATA BREAKS)
+                   ============================================================ -->
+              <g class="story-act-group" data-act-scene="2">
+                <g filter="url(#cardDrop)">
+                  <rect x="42" y="38" width="566" height="324" rx="18" fill="url(#panelDeep)" stroke="rgba(168, 204, 255, 0.24)" stroke-width="1.6" />
+                </g>
+                <text x="66" y="70" font-family="Bricolage Grotesque, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Checking the basket before doing math</text>
+                <text x="382" y="70" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600" fill="#FF9AA5">4 everyday mistakes found</text>
+
+                <rect x="64" y="90" width="522" height="54" rx="11" fill="url(#panelGlass)" stroke="rgba(255, 98, 117, 0.55)" stroke-width="1.4" />
+                <text x="80" y="122" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#9CB6DA">#1042</text>
+                <text x="142" y="122" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#F3F7FF">Croissant</text>
+                <text x="240" y="122" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#F3F7FF">qty: 2</text>
+                <text x="314" y="122" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#F3F7FF">price: <tspan fill="#FF6275" font-weight="700">blank</tspan></text>
+                <rect x="442" y="103" width="128" height="28" rx="7" fill="#C92E42" class="anim-badge" />
+                <text x="506" y="121" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.8" font-weight="700" fill="#FFFFFF">Missing price</text>
+
+                <rect x="68" y="158" width="522" height="54" rx="11" fill="#13294B" stroke="rgba(255, 98, 117, 0.5)" stroke-dasharray="4 4" />
+                <rect x="64" y="154" width="522" height="54" rx="11" fill="url(#panelGlass)" stroke="rgba(244, 173, 61, 0.62)" stroke-width="1.4" />
+                <text x="80" y="186" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#FCD382">#1043</text>
+                <text x="142" y="186" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#F3F7FF">Oat Latte</text>
+                <text x="240" y="186" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#F3F7FF">qty: 1</text>
+                <text x="314" y="186" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#F3F7FF">price: $4.50</text>
+                <rect x="442" y="167" width="128" height="28" rx="7" fill="#C97608" class="anim-badge" />
+                <text x="506" y="185" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.8" font-weight="700" fill="#FFFFFF">Rung up twice!</text>
+
+                <rect x="64" y="222" width="522" height="54" rx="11" fill="url(#panelGlass)" stroke="rgba(255, 98, 117, 0.55)" stroke-width="1.4" />
+                <text x="80" y="254" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#9CB6DA">#1044</text>
+                <text x="142" y="254" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#F3F7FF">Muffin</text>
+                <text x="240" y="254" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#F3F7FF">qty: <tspan fill="#FF6275" font-weight="700">-3</tspan></text>
+                <text x="314" y="254" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#F3F7FF">price: $3.25</text>
+                <rect x="442" y="235" width="128" height="28" rx="7" fill="#C92E42" class="anim-badge" />
+                <text x="506" y="253" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.8" font-weight="700" fill="#FFFFFF">Impossible -3!</text>
+
+                <rect x="64" y="286" width="522" height="54" rx="11" fill="url(#panelGlass)" stroke="rgba(244, 173, 61, 0.62)" stroke-width="1.4" />
+                <text x="80" y="318" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#9CB6DA">#1045</text>
+                <text x="142" y="318" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#F3F7FF">van: <tspan fill="#FCD382">"downtown "</tspan> vs <tspan fill="#FCD382">"Downtown"</tspan></text>
+                <rect x="442" y="299" width="128" height="28" rx="7" fill="#C97608" />
+                <text x="506" y="317" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.8" font-weight="700" fill="#FFFFFF">Messy spelling</text>
+
+                <g class="anim-scanner">
+                  <rect x="64" y="84" width="50" height="264" fill="url(#scanGrad)" />
+                  <line x1="89" y1="84" x2="89" y2="348" stroke="#FF6275" stroke-width="2" filter="url(#glowSoft)" />
+                </g>
+
+                <g filter="url(#cardDrop)">
+                  <rect x="642" y="54" width="276" height="292" rx="18" fill="url(#panelDeep)" stroke="rgba(255, 98, 117, 0.58)" stroke-width="1.8" />
+                </g>
+                <text x="780" y="92" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">Uncleaned total</text>
+
+                <path d="M 694 214 A 86 86 0 0 1 866 214" stroke="#223E69" stroke-width="16" stroke-linecap="round" />
+                <path d="M 694 214 A 86 86 0 0 1 756 131" stroke="#FF6275" stroke-width="16" stroke-linecap="round" />
+                <path d="M 804 131 A 86 86 0 0 1 866 214" stroke="#F4AD3D" stroke-width="16" stroke-linecap="round" />
+
+                <g>
+                  <line x1="780" y1="214" x2="780" y2="142" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" filter="url(#glowSoft)" />
+                  <animateTransform attributeName="transform" type="rotate" values="-42 780 214; 35 780 214; -18 780 214; 52 780 214; -55 780 214; -42 780 214" dur="1.5s" repeatCount="indefinite" />
+                </g>
+                <circle cx="780" cy="214" r="10" fill="#FF6275" stroke="#FFFFFF" stroke-width="3" />
+
+                <rect x="676" y="242" width="208" height="44" rx="10" fill="rgba(201, 46, 66, 0.24)" stroke="rgba(255, 98, 117, 0.65)" />
+                <text x="780" y="270" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="#FF9AA5">TOTAL: WRONG!</text>
+                <text x="780" y="314" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.8" fill="#9CB6DA">If you chart messy receipts,</text>
+                <text x="780" y="332" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.8" fill="#9CB6DA">the chart lies to you.</text>
+              </g>
+
+              <!-- ============================================================
+                   ACT 4 (INDEX 3): PANDAS PREP BELT (TRANSFORM)
+                   ============================================================ -->
+              <g class="story-act-group" data-act-scene="3">
+                <rect x="38" y="232" width="668" height="32" rx="16" fill="#17335E" stroke="rgba(110, 162, 255, 0.55)" stroke-width="1.8" />
+                <line x1="56" y1="248" x2="688" y2="248" stroke="#7FB2FF" stroke-width="3" stroke-dasharray="12 12" class="anim-belt" />
+
+                <g filter="url(#cardDrop)">
+                  <rect x="406" y="32" width="144" height="58" rx="12" fill="url(#panelGlass)" stroke="rgba(154, 134, 255, 0.72)" stroke-width="1.6" />
+                </g>
+                <text x="478" y="57" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Menu price list</text>
+                <text x="478" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#C4B5FD">item -&gt; $price</text>
+                <line x1="478" y1="90" x2="478" y2="215" stroke="#9A86FF" stroke-width="3" stroke-dasharray="6 6" class="anim-belt-slow" />
+
+                <!-- Station 1: Wash & Fix -->
+                <rect x="172" y="114" width="108" height="118" rx="12" fill="url(#scrubGrad)" stroke="rgba(36, 206, 151, 0.75)" stroke-width="1.6" />
+                <rect x="160" y="92" width="132" height="44" rx="10" fill="#08825B" stroke="rgba(143, 240, 207, 0.45)" />
+                <text x="226" y="112" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">1. Wash &amp; fix</text>
+                <text x="226" y="127" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#D1FAE5">dedupe &amp; fillna</text>
+
+                <!-- Station 2: Match Prices -->
+                <rect x="424" y="138" width="108" height="94" rx="12" fill="rgba(93, 67, 224, 0.24)" stroke="rgba(154, 134, 255, 0.75)" stroke-width="1.6" />
+                <g>
+                  <rect x="-24" y="-10" width="48" height="20" rx="5" fill="#5D43E0" stroke="#FFFFFF" stroke-width="1.2" />
+                  <text x="0" y="4" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">+$3.50</text>
+                  <animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#a3MenuDrop" /></animateMotion>
+                </g>
+                <rect x="412" y="120" width="132" height="44" rx="10" fill="#5D43E0" stroke="rgba(216, 205, 255, 0.45)" />
+                <text x="478" y="140" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">2. Match menu</text>
+                <text x="478" y="155" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#EDE9FE">pd.merge(menu)</text>
+
+                <!-- Riding Packets -->
+                <g>
+                  <rect x="-24" y="-14" width="48" height="26" rx="6" fill="#F4AD3D" stroke="#FF6275" stroke-width="1.8" />
+                  <text x="0" y="3" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#081427">MESSY</text>
+                  <animateMotion dur="2.2s" repeatCount="indefinite" begin="0s"><mpath href="#a3BeltLeft" /></animateMotion>
+                </g>
+                <g>
+                  <rect x="-24" y="-14" width="48" height="26" rx="6" fill="#F4AD3D" stroke="#FF6275" stroke-width="1.8" />
+                  <text x="0" y="3" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#081427">TWIN!</text>
+                  <animateMotion dur="2.2s" repeatCount="indefinite" begin="1.1s"><mpath href="#a3BeltLeft" /></animateMotion>
+                </g>
+                <g>
+                  <rect x="-24" y="-14" width="48" height="26" rx="6" fill="#24CE97" stroke="#FFFFFF" stroke-width="1.4" />
+                  <text x="0" y="3" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#052E20">CLEAN</text>
+                  <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.3s"><mpath href="#a3BeltMid" /></animateMotion>
+                </g>
+                <g>
+                  <rect x="-24" y="-14" width="48" height="26" rx="6" fill="#24CE97" stroke="#FFFFFF" stroke-width="1.4" />
+                  <text x="0" y="3" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#052E20">FIXED</text>
+                  <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.5s"><mpath href="#a3BeltMid" /></animateMotion>
+                </g>
+                <g>
+                  <rect x="-32" y="-14" width="64" height="26" rx="6" fill="#2358F5" stroke="#FFFFFF" stroke-width="1.4" />
+                  <text x="0" y="3" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">PRICED$</text>
+                  <animateMotion dur="2.2s" repeatCount="indefinite" begin="0.5s"><mpath href="#a3BeltRight" /></animateMotion>
+                </g>
+                <g>
+                  <rect x="-32" y="-14" width="64" height="26" rx="6" fill="#2358F5" stroke="#FFFFFF" stroke-width="1.4" />
+                  <text x="0" y="3" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">READY$</text>
+                  <animateMotion dur="2.2s" repeatCount="indefinite" begin="1.6s"><mpath href="#a3BeltRight" /></animateMotion>
+                </g>
+
+                <!-- Station 3: Group Totals -->
+                <g filter="url(#cardDrop)">
+                  <rect x="694" y="52" width="228" height="296" rx="18" fill="url(#panelDeep)" stroke="rgba(110, 162, 255, 0.52)" stroke-width="1.8" />
+                </g>
+                <text x="808" y="88" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">3. Stack by van</text>
+                <text x="808" y="109" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#9CB6DA">1,420 receipts become 3 totals</text>
+
+                <text x="716" y="150" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF">Riverside Van</text>
+                <text x="898" y="150" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#24CE97">$525</text>
+                <rect x="716" y="160" width="182" height="16" rx="8" fill="#18335D" />
+                <rect x="716" y="160" width="164" height="16" rx="8" fill="url(#dashBarGreen)" />
+
+                <text x="716" y="210" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF">Downtown Van</text>
+                <text x="898" y="210" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#6FC1FF">$410</text>
+                <rect x="716" y="220" width="182" height="16" rx="8" fill="#18335D" />
+                <rect x="716" y="220" width="128" height="16" rx="8" fill="url(#dashBarBlue)" />
+
+                <text x="716" y="270" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF">Midtown Van</text>
+                <text x="898" y="270" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#FCD382">$290</text>
+                <rect x="716" y="280" width="182" height="16" rx="8" fill="#18335D" />
+                <rect x="716" y="280" width="92" height="16" rx="8" fill="url(#dashBarAmber)" />
+
+                <text x="108" y="302" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#9CB6DA">Messy receipts enter</text>
+                <text x="352" y="302" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#9CF2D5">Clean rows glide forward</text>
+                <text x="588" y="302" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#BFDBFE">Ready to add up</text>
+              </g>
+
+              <!-- ============================================================
+                   ACT 5 (INDEX 4): VACUUM PANTRY (PARQUET & WAREHOUSE)
+                   ============================================================ -->
+              <g class="story-act-group" data-act-scene="4">
+                <g filter="url(#cardDrop)">
+                  <rect x="46" y="72" width="214" height="252" rx="16" fill="url(#panelGlass)" stroke="rgba(244, 173, 61, 0.62)" stroke-width="1.6" />
+                </g>
+                <text x="153" y="106" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Bulky paper files</text>
+
+                <rect x="76" y="128" width="154" height="22" rx="5" fill="#FEF5E3" />
+                <rect x="76" y="156" width="154" height="22" rx="5" fill="#FDE68A" />
+                <rect x="76" y="184" width="154" height="22" rx="5" fill="#FEF5E3" />
+                <rect x="76" y="212" width="154" height="22" rx="5" fill="#FDE68A" />
+                <text x="153" y="143" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#8A4D00">row,by,row,plain,text</text>
+                <text x="153" y="199" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#8A4D00">takes lots of shelf space</text>
+
+                <rect x="82" y="258" width="142" height="36" rx="9" fill="rgba(244, 173, 61, 0.16)" stroke="rgba(244, 173, 61, 0.65)" />
+                <text x="153" y="281" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700" fill="#FCD382">48 MB (slow)</text>
+
+                <line x1="262" y1="214" x2="334" y2="214" stroke="#F4AD3D" stroke-width="4" stroke-dasharray="8 8" class="anim-belt-slow" />
+
+                <g filter="url(#cardDrop)">
+                  <rect x="336" y="62" width="224" height="270" rx="18" fill="url(#panelDeep)" stroke="rgba(154, 134, 255, 0.68)" stroke-width="1.8" />
+                </g>
+                <text x="448" y="95" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Vacuum packer</text>
+                <text x="448" y="114" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#C4B5FD">Parquet shrinks files 8x smaller</text>
+
+                <g class="anim-press">
+                  <rect x="434" y="128" width="28" height="38" fill="#5D43E0" />
+                  <rect x="378" y="162" width="140" height="20" rx="6" fill="#9A86FF" stroke="#FFFFFF" stroke-width="1.4" />
+                </g>
+
+                <rect x="378" y="242" width="140" height="24" rx="6" fill="#234272" />
+                <rect x="404" y="216" width="88" height="24" rx="6" fill="#5D43E0" stroke="#FFFFFF" stroke-width="1.4" />
+                <text x="448" y="232" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FFFFFF">.parquet</text>
+                <text x="448" y="302" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#9CF2D5">df.to_parquet()</text>
+
+                <line x1="562" y1="214" x2="725" y2="214" stroke="#9A86FF" stroke-width="4" stroke-dasharray="8 8" class="anim-belt" />
+
+                <g>
+                  <rect x="-22" y="-16" width="44" height="32" rx="6" fill="#5D43E0" stroke="#FFFFFF" stroke-width="1.4" />
+                  <line x1="-8" y1="-16" x2="-8" y2="16" stroke="#C4B5FD" stroke-width="1.2" />
+                  <line x1="8" y1="-16" x2="8" y2="16" stroke="#C4B5FD" stroke-width="1.2" />
+                  <text x="0" y="4" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#FFFFFF">6 MB</text>
+                  <animateMotion dur="2.4s" repeatCount="indefinite" begin="0s"><mpath href="#a4CubePath" /></animateMotion>
+                </g>
+                <g>
+                  <rect x="-22" y="-16" width="44" height="32" rx="6" fill="#5D43E0" stroke="#FFFFFF" stroke-width="1.4" />
+                  <line x1="-8" y1="-16" x2="-8" y2="16" stroke="#C4B5FD" stroke-width="1.2" />
+                  <line x1="8" y1="-16" x2="8" y2="16" stroke="#C4B5FD" stroke-width="1.2" />
+                  <text x="0" y="4" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#FFFFFF">6 MB</text>
+                  <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s"><mpath href="#a4CubePath" /></animateMotion>
+                </g>
+
+                <g filter="url(#cardDrop)">
+                  <rect x="726" y="68" width="194" height="262" rx="18" fill="url(#panelDeep)" stroke="rgba(36, 206, 151, 0.65)" stroke-width="1.8" />
+                </g>
+                <ellipse cx="823" cy="118" rx="68" ry="20" fill="#225285" stroke="#24CE97" stroke-width="1.8" />
+                <path d="M 755 118 L 755 210 A 68 20 0 0 0 891 210 L 891 118" fill="url(#warehouseGrad)" stroke="#24CE97" stroke-width="1.8" />
+                <path d="M 755 164 A 68 20 0 0 0 891 164" fill="none" stroke="rgba(36, 206, 151, 0.72)" stroke-width="1.4" stroke-dasharray="5 5" />
+
+                <text x="823" y="152" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Organized</text>
+                <text x="823" y="170" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Pantry</text>
+                <text x="823" y="196" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9CF2D5">Data Warehouse</text>
+
+                <rect x="752" y="252" width="142" height="25" rx="7" fill="rgba(36, 206, 151, 0.15)" />
+                <text x="823" y="269" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="#9CF2D5">Every label verified</text>
+                <rect x="752" y="284" width="142" height="25" rx="7" fill="rgba(91, 149, 255, 0.16)" />
+                <text x="823" y="301" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="#BFDBFE">6 MB, 10x faster</text>
+              </g>
+
+              <!-- ============================================================
+                   ACT 6 (INDEX 5): 7 AM VICTORY (AUTOPILOT & MORNING PAYOFF)
+                   ============================================================ -->
+              <g class="story-act-group" data-act-scene="5">
+                <g filter="url(#cardDrop)">
+                  <rect x="42" y="42" width="430" height="316" rx="18" fill="url(#panelDeep)" stroke="rgba(110, 162, 255, 0.45)" stroke-width="1.8" />
+                </g>
+                <text x="68" y="78" font-family="Bricolage Grotesque, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">Runs while Sunny sleeps</text>
+                <rect x="336" y="57" width="114" height="28" rx="14" fill="#2358F5" />
+                <text x="393" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#FFFFFF">00:00 AM</text>
+
+                <use href="#a5LoopPath" stroke="#1E3D6E" stroke-width="6" stroke-linejoin="round" />
+                <use href="#a5LoopPath" stroke="#24CE97" stroke-width="2.5" stroke-dasharray="10 10" class="anim-belt" />
+
+                <circle r="8" fill="#24CE97" stroke="#FFFFFF" stroke-width="2.5" filter="url(#glowSoft)">
+                  <animateMotion dur="4.2s" repeatCount="indefinite"><mpath href="#a5LoopPath" /></animateMotion>
+                </circle>
+
+                <rect x="72" y="122" width="136" height="58" rx="11" fill="url(#panelGlass)" stroke="rgba(244, 173, 61, 0.78)" stroke-width="1.6" />
+                <text x="140" y="148" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">1. Collect</text>
+                <text x="140" y="166" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#FCD382">Grab today’s orders</text>
+
+                <rect x="308" y="122" width="136" height="58" rx="11" fill="url(#panelGlass)" stroke="rgba(36, 206, 151, 0.78)" stroke-width="1.6" />
+                <text x="376" y="148" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">2. Pandas</text>
+                <text x="376" y="166" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#9CF2D5">Clean &amp; match</text>
+
+                <rect x="308" y="258" width="136" height="58" rx="11" fill="url(#panelGlass)" stroke="rgba(154, 134, 255, 0.78)" stroke-width="1.6" />
+                <text x="376" y="284" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">3. Pack</text>
+                <text x="376" y="302" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#DDD6FE">Store in pantry</text>
+
+                <rect x="72" y="258" width="136" height="58" rx="11" fill="url(#panelGlass)" stroke="rgba(110, 162, 255, 0.78)" stroke-width="1.6" />
+                <text x="140" y="284" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">4. Check</text>
+                <text x="140" y="302" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#BFDBFE">Alert if anything fails</text>
+
+                <text x="256" y="226" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#9CB6DA">Nightly alarm clock (Airflow)</text>
+
+                <line x1="474" y1="200" x2="514" y2="200" stroke="#24CE97" stroke-width="4" stroke-dasharray="6 6" class="anim-belt-slow" />
+
+                <g filter="url(#cardDrop)">
+                  <rect x="516" y="42" width="402" height="316" rx="18" fill="#FFFFFF" stroke="rgba(36, 206, 151, 0.85)" stroke-width="2" />
+                </g>
+                <rect x="516" y="42" width="402" height="52" rx="16" fill="#F2F6FC" />
+                <text x="540" y="74" font-family="Bricolage Grotesque, sans-serif" font-size="16" font-weight="800" fill="#0B1628">Sunny’s 7:00 AM baking plan</text>
+                <rect x="814" y="56" width="84" height="25" rx="12.5" fill="#E4F8F0" />
+                <text x="856" y="73" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#08825B">Verified</text>
+
+                <line x1="546" y1="252" x2="886" y2="252" stroke="#D5DFEE" stroke-width="2" />
+
+                <rect x="576" y="168" width="66" height="84" rx="8" fill="url(#dashBarBlue)" class="anim-bar" />
+                <text x="609" y="158" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#0B1628">$410</text>
+                <text x="609" y="272" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="#3E506B">Downtown</text>
+
+                <rect x="684" y="122" width="66" height="130" rx="8" fill="url(#dashBarGreen)" class="anim-bar" />
+                <text x="717" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#08825B">$525 (+42%)</text>
+                <text x="717" y="272" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#0B1628">Riverside</text>
+
+                <rect x="792" y="190" width="66" height="62" rx="8" fill="url(#dashBarAmber)" class="anim-bar" />
+                <text x="825" y="180" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#0B1628">$290</text>
+                <text x="825" y="272" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="#3E506B">Midtown</text>
+
+                <rect x="542" y="294" width="350" height="44" rx="10" fill="#EBF1FF" stroke="rgba(35, 88, 245, 0.35)" stroke-width="1.4" />
+                <text x="717" y="321" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13.2" font-weight="700" fill="#2358F5">Decision: Bake +35 extra croissants for Riverside</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Dynamic Narration Deck -->
+          <div class="stage-narration" id="stageNarration" aria-live="polite">
+            <div>
+              <h3 class="narration-title" id="storyTitle"></h3>
+              <p class="narration-body" id="storyBody"></p>
+              <span class="narration-takeaway" id="storyTakeaway"></span>
+            </div>
+            <div class="stage-meta-stack">
+              <div class="meta-box">
+                <span class="meta-box-label">In data engineering, people call this</span>
+                <div class="meta-box-value" id="storyJargon"></div>
+              </div>
+              <div class="meta-box">
+                <span class="meta-box-label" id="storyCodeLabel">Peek at the real code behind the scenes</span>
+                <pre class="meta-code" id="storyCode"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Chapter 2: Step Into Sunny's Kitchen — Try Pandas Yourself
+         ==================================================================== -->
+    <section class="content-section" id="pandas" aria-labelledby="pandasHeading">
+      <div class="container">
+        <div class="section-head">
+          <span class="story-bridge-note">Your turn inside Sunny’s kitchen</span>
+          <h2 id="pandasHeading">See how Pandas actually works in plain English</h2>
+          <p>
+            In Act 4 of Sunny’s story, a helper called Pandas washed messy receipts and added up every neighborhood in one second. Before you touch the buttons, here are the only four pieces of a Pandas table you need to know.
+          </p>
+        </div>
+
+        <!-- Part A: Interactive Anatomy of a DataFrame -->
+        <div class="anatomy-grid">
+          <div class="anatomy-tabs" role="group" aria-label="Inspect parts of a Pandas DataFrame">
+            <button type="button" class="anatomy-btn" data-anatomy="dataframe" aria-pressed="true">
+              <strong>DataFrame (the whole notebook page)</strong>
+              <span>Think of one neat Excel sheet made of rows and columns. In Python, people simply nickname this whole grid <code>df</code>.</span>
+            </button>
+            <button type="button" class="anatomy-btn" data-anatomy="series" aria-pressed="false">
+              <strong>Series (one single vertical column)</strong>
+              <span>Point your finger down just the prices column—that single list of numbers is called a Series.</span>
+            </button>
+            <button type="button" class="anatomy-btn" data-anatomy="row" aria-pressed="false">
+              <strong>Row (one real-life customer order)</strong>
+              <span>Read straight across one horizontal line and you get one complete purchase: who bought what, where, and for how much.</span>
+            </button>
+            <button type="button" class="anatomy-btn" data-anatomy="index" aria-pressed="false">
+              <strong>Index (the line numbers on the left)</strong>
+              <span>Just like house numbers down a street, these labels let Pandas point to any order instantly.</span>
+            </button>
+          </div>
+
+          <div class="anatomy-board" id="anatomyBoard" data-focus="dataframe">
+            <div class="anatomy-board-head">
+              <strong>Sunny’s Tuesday orders as a table</strong>
+              <span>Click any button on the left to spotlight it</span>
+            </div>
+            <div class="df-table-wrap">
+              <table class="df-table">
+                <thead>
+                  <tr>
+                    <th class="df-idx">idx</th>
+                    <th>order_id</th>
+                    <th>van</th>
+                    <th>item</th>
+                    <th class="col-price">price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="df-idx">0</td>
+                    <td>1041</td>
+                    <td>Downtown</td>
+                    <td>Oat Latte</td>
+                    <td class="col-price">4.50</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td class="df-idx">1</td>
+                    <td>1042</td>
+                    <td>Riverside</td>
+                    <td>Croissant</td>
+                    <td class="col-price">3.50</td>
+                  </tr>
+                  <tr>
+                    <td class="df-idx">2</td>
+                    <td>1043</td>
+                    <td>Midtown</td>
+                    <td>Muffin</td>
+                    <td class="col-price">3.25</td>
+                  </tr>
+                  <tr>
+                    <td class="df-idx">3</td>
+                    <td>1044</td>
+                    <td>Riverside</td>
+                    <td>Croissant</td>
+                    <td class="col-price">3.50</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="anatomy-callout" id="anatomyCallout">
+              <strong>DataFrame highlighted:</strong> Think of this as Sunny’s entire spreadsheet page sitting inside Python. Almost every Pandas command takes this table and hands back a cleaner version.
+            </div>
+          </div>
+        </div>
+
+        <!-- Part B: Live Interactive Pandas Kitchen -->
+        <div class="lab-shell" id="pandasLab">
+          <div class="lab-topbar">
+            <div>
+              <h3>Help Sunny clean Tuesday’s messy orders</h3>
+              <p>Click the six plain-English buttons below (or press Run full recipe) and watch both the table and the real Pandas code update together.</p>
+            </div>
+            <div class="lab-top-actions">
+              <button type="button" class="btn btn-primary" id="labAutoBtn">Run full recipe</button>
+              <button type="button" class="btn btn-secondary" id="labResetBtn">Reset messy table</button>
+            </div>
+          </div>
+
+          <div class="lab-steps" id="labSteps" role="group" aria-label="Pandas cleaning operations">
+            <button type="button" class="recipe-btn is-next" data-step="0">
+              <span class="recipe-step-num">1</span>
+              Fix messy van names
+            </button>
+            <button type="button" class="recipe-btn" data-step="1">
+              <span class="recipe-step-num">2</span>
+              Remove duplicate order
+            </button>
+            <button type="button" class="recipe-btn" data-step="2">
+              <span class="recipe-step-num">3</span>
+              Fill blank price
+            </button>
+            <button type="button" class="recipe-btn" data-step="3">
+              <span class="recipe-step-num">4</span>
+              Drop negative qty
+            </button>
+            <button type="button" class="recipe-btn" data-step="4">
+              <span class="recipe-step-num">5</span>
+              Calculate revenue
+            </button>
+            <button type="button" class="recipe-btn" data-step="5">
+              <span class="recipe-step-num">6</span>
+              Group totals by van
+            </button>
+          </div>
+
+          <div class="lab-workspace">
+            <div class="lab-table-pane">
+              <div class="lab-metrics" id="labMetrics" aria-live="polite"></div>
+              <div class="df-table-wrap">
+                <table class="df-table" id="labTable">
+                  <thead id="labThead"></thead>
+                  <tbody id="labTbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="lab-code-pane">
+              <div class="lab-explain-box" aria-live="polite">
+                <strong id="labExplainTitle">Starting point: Raw Tuesday receipts</strong>
+                <p id="labExplainBody">
+                  Look at the highlighted everyday mistakes: extra spaces in "downtown ", order #1043 recorded twice, a blank NaN price on Croissant, and an impossible -2 muffin typo. Click Step 1 to clean the first one.
+                </p>
+              </div>
+              <div class="ide-window">
+                <div class="script-header">
+                  <span><span class="ide-dots" aria-hidden="true"><span></span><span></span><span></span></span>clean_bakery.py</span>
+                  <button type="button" class="copy-btn" id="copyScriptBtn">Copy code</button>
+                </div>
+                <pre class="lab-script" id="labScript"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Chapter 3: What Sunny Learned First — Prerequisites in Order
+         ==================================================================== -->
+    <section class="prereq-section" id="prerequisites" aria-labelledby="prereqHeading">
+      <div class="container">
+        <div class="section-head">
+          <span class="story-bridge-note">How Sunny went from zero to building this</span>
+          <h2 id="prereqHeading">Data engineering prerequisites, explained in order</h2>
+          <p>
+            Sunny didn’t wake up knowing cloud software or advanced math—and you don’t need to either. Data engineering is six practical skills stacked one on top of the other. Learn them in this exact order and every piece clicks naturally.
+          </p>
+        </div>
+
+        <div class="track-list">
+
+          <!-- Stop 1: Data Formats -->
+          <article class="track-stop">
+            <div class="stop-badge" style="background: var(--signal-amber);" aria-hidden="true">1</div>
+            <div class="stop-grid">
+              <div>
+                <h3 class="stop-title">Files and data formats</h3>
+                <span class="stop-analogy">Everyday picture: Paper receipts vs nested boxes vs vacuum bags</span>
+                <p class="stop-desc">
+                  Before writing any code, Sunny noticed her three sources saved receipts in totally different styles. Knowing how computers pack files saves hours of confusion later.
+                </p>
+                <ul class="learn-list">
+                  <li><strong>CSV:</strong> Plain text with commas between columns. Easy for humans to peek at, bulky when files get huge.</li>
+                  <li><strong>JSON:</strong> Labeled curly-brace parcels sent by phone apps and websites.</li>
+                  <li><strong>Parquet:</strong> Vacuum-packed column storage that shrinks big tables dramatically and reads super fast.</li>
+                </ul>
+              </div>
+              <div class="mini-lab">
+                <div class="mini-tabs" role="tablist" aria-label="Compare data formats">
+                  <button type="button" class="mini-tab" role="tab" aria-selected="true" data-fmt="csv">CSV</button>
+                  <button type="button" class="mini-tab" role="tab" aria-selected="false" data-fmt="json">JSON</button>
+                  <button type="button" class="mini-tab" role="tab" aria-selected="false" data-fmt="parquet">Parquet</button>
+                </div>
+                <pre class="mini-code" id="fmtCode"></pre>
+                <p class="mini-note" id="fmtNote"></p>
+                <div class="size-bars" aria-label="Relative file size for 500,000 orders">
+                  <div class="size-row">
+                    <span>JSON</span>
+                    <div class="size-track"><div class="size-fill" style="width: 100%; background: var(--signal-amber-bright);"></div></div>
+                    <span>72 MB</span>
+                  </div>
+                  <div class="size-row">
+                    <span>CSV</span>
+                    <div class="size-track"><div class="size-fill" style="width: 67%; background: var(--signal-cobalt);"></div></div>
+                    <span>48 MB</span>
+                  </div>
+                  <div class="size-row">
+                    <span>Parquet</span>
+                    <div class="size-track"><div class="size-fill" style="width: 10%; background: var(--signal-violet);"></div></div>
+                    <span>6 MB</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stop 2: Python Fundamentals -->
+          <article class="track-stop">
+            <div class="stop-badge" style="background: var(--signal-cobalt);" aria-hidden="true">2</div>
+            <div class="stop-grid">
+              <div>
+                <h3 class="stop-title">Everyday Python basics</h3>
+                <span class="stop-analogy">Everyday picture: Learning four basic knife skills before cooking dinner</span>
+                <p class="stop-desc">
+                  You do not need to memorize all of Python before opening Pandas. Sunny learned just four simple building blocks—and those four power almost every real data script.
+                </p>
+                <ul class="learn-list">
+                  <li><strong>Text vs numbers:</strong> Knowing why <code>"4.50"</code> (a word) cannot be added to <code>2</code> (a number).</li>
+                  <li><strong>Lists &amp; dictionaries:</strong> Simple trays and name-to-value lookup cards—the exact parents of Pandas tables.</li>
+                  <li><strong>Functions:</strong> Giving a repeatable recipe a short name so you never copy-paste the same steps twice.</li>
+                  <li><strong>Reading error messages:</strong> Looking calmly at the last line when Python says something broke.</li>
+                </ul>
+              </div>
+              <div class="mini-lab">
+                <div class="mini-tabs" role="tablist" aria-label="Python prerequisites preview">
+                  <button type="button" class="mini-tab" role="tab" aria-selected="true" data-py="list">Lists</button>
+                  <button type="button" class="mini-tab" role="tab" aria-selected="false" data-py="dict">Dictionaries</button>
+                  <button type="button" class="mini-tab" role="tab" aria-selected="false" data-py="func">Functions</button>
+                  <button type="button" class="mini-tab" role="tab" aria-selected="false" data-py="comp">Loops</button>
+                </div>
+                <pre class="mini-code" id="pyCode"></pre>
+                <p class="mini-note" id="pyNote"></p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stop 3: SQL & Relational Tables -->
+          <article class="track-stop">
+            <div class="stop-badge" style="background: #1B72E8;" aria-hidden="true">3</div>
+            <div class="stop-grid">
+              <div>
+                <h3 class="stop-title">SQL (asking databases questions)</h3>
+                <span class="stop-analogy">Everyday picture: Pandas and SQL are two accents of the same language</span>
+                <p class="stop-desc">
+                  Once Sunny’s clean bakery tables live inside a database pantry, SQL is the polite English-like language used to ask questions. Almost every button you clicked in Pandas has a twin in SQL.
+                </p>
+                <ul class="learn-list">
+                  <li><strong>SELECT &amp; WHERE:</strong> Pick just the columns and rows you care about.</li>
+                  <li><strong>JOIN:</strong> Match order slips with menu prices using a shared label like <code>item</code>.</li>
+                  <li><strong>GROUP BY:</strong> Stack thousands of daily receipts into neighborhood summaries.</li>
+                </ul>
+              </div>
+              <div class="mini-lab">
+                <div class="mini-tabs" role="tablist" aria-label="Compare SQL and Pandas operations">
+                  <button type="button" class="mini-tab" role="tab" aria-selected="true" data-sql="filter">Filter rows</button>
+                  <button type="button" class="mini-tab" role="tab" aria-selected="false" data-sql="join">Join tables</button>
+                  <button type="button" class="mini-tab" role="tab" aria-selected="false" data-sql="group">Group &amp; sum</button>
+                  <button type="button" class="mini-tab" role="tab" aria-selected="false" data-sql="sort">Top items</button>
+                </div>
+                <div class="compare-two">
+                  <div class="compare-card">
+                    <span class="compare-card-title">SQL</span>
+                    <pre id="sqlTwinCode"></pre>
+                  </div>
+                  <div class="compare-card">
+                    <span class="compare-card-title">Pandas</span>
+                    <pre id="pdTwinCode"></pre>
+                  </div>
+                </div>
+                <p class="mini-note" id="sqlTwinNote"></p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stop 4: Workshop Tools -->
+          <article class="track-stop">
+            <div class="stop-badge" style="background: var(--signal-emerald);" aria-hidden="true">4</div>
+            <div class="stop-grid">
+              <div>
+                <h3 class="stop-title">Terminal, Git, and clean workspaces</h3>
+                <span class="stop-analogy">Everyday picture: Your kitchen counter, recipe history, and clean bowls</span>
+                <p class="stop-desc">
+                  These three lightweight tools sound mysterious to beginners, yet they are just everyday tidiness habits so your bakery script runs smoothly on any computer without breaking.
+                </p>
+                <ul class="learn-list">
+                  <li><strong>Terminal:</strong> Typing short text commands instead of clicking through ten folders.</li>
+                  <li><strong>Virtual environment:</strong> Giving each project its own private shelf of tools so versions never clash.</li>
+                  <li><strong>Git:</strong> Save-game checkpoints for your code so you can always rewind if a change goes wrong.</li>
+                </ul>
+              </div>
+              <div class="mini-lab">
+                <div class="tool-trio">
+                  <div class="tool-row">
+                    <strong>Terminal basics (4 commands cover most days)</strong>
+                    <span><code>ls</code> lists files, <code>cd</code> switches folders, <code>head -n 5 file.csv</code> peeks inside, and <code>python clean.py</code> runs your script.</span>
+                  </div>
+                  <div class="tool-row">
+                    <strong>Virtual environment (private shelf)</strong>
+                    <span><code>python -m venv .venv</code> keeps one project’s Pandas version safely separate from everything else.</span>
+                  </div>
+                  <div class="tool-row">
+                    <strong>Git (permanent save checkpoints)</strong>
+                    <span><code>git commit -m "Fix missing prices"</code> saves a labeled snapshot you can share or rewind anytime.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stop 5: Data Modeling & Quality Mindset -->
+          <article class="track-stop">
+            <div class="stop-badge" style="background: #149A78;" aria-hidden="true">5</div>
+            <div class="stop-grid">
+              <div>
+                <h3 class="stop-title">Organizing tables &amp; guarding quality</h3>
+                <span class="stop-analogy">Everyday picture: Labeling pantry jars clearly before you cook</span>
+                <p class="stop-desc">
+                  Great data engineers spend as much time thinking clearly as writing code: giving every order a unique ID, separating daily events from lookup menus, and automatically catching weird numbers before anyone sees a broken chart.
+                </p>
+                <ul class="learn-list">
+                  <li><strong>Unique IDs (Primary keys):</strong> Every order gets one stamp so accidental twins are spotted instantly.</li>
+                  <li><strong>Events vs Lookups:</strong> Keep fast-growing daily receipts separate from your slowly changing bakery menu.</li>
+                  <li><strong>Automatic safety checks:</strong> Stop the morning publish if quantities turn negative or prices go blank.</li>
+                </ul>
+              </div>
+              <div class="mini-lab">
+                <p class="mini-note" style="margin-bottom: 12px;"><strong>Quick detective game:</strong> Click each sneaky mistake below to see how engineers stop it.</p>
+                <div class="trap-list">
+                  <button type="button" class="trap-btn" data-trap>
+                    <div class="trap-head">
+                      <span>order_id: 1043, 1043 (re-sent by app)</span>
+                      <span class="trap-status">Inspect bug</span>
+                    </div>
+                    <div class="trap-answer">
+                      <strong>Double-count trap:</strong> Spotty Wi-Fi makes apps send the same order twice. Deduplicating by unique <code>order_id</code> ensures re-running your script never inflates sales.
+                    </div>
+                  </button>
+                  <button type="button" class="trap-btn" data-trap>
+                    <div class="trap-head">
+                      <span>timestamp: "2026-12-07 08:00" (no zone)</span>
+                      <span class="trap-status">Inspect bug</span>
+                    </div>
+                    <div class="trap-answer">
+                      <strong>Clock trap:</strong> Store raw timestamps in one global clock (UTC) and convert to local city time only when showing charts—otherwise clock changes scramble morning rush totals.
+                    </div>
+                  </button>
+                  <button type="button" class="trap-btn" data-trap>
+                    <div class="trap-head">
+                      <span>df.dropna() on entire table</span>
+                      <span class="trap-status">Inspect bug</span>
+                    </div>
+                    <div class="trap-answer">
+                      <strong>Accidental deletion:</strong> Dropping every row with any blank field (like an optional delivery note) could erase half your genuine sales. Only check essential columns.
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stop 6: Pipelines & Automation -->
+          <article class="track-stop">
+            <div class="stop-badge" style="background: var(--signal-violet);" aria-hidden="true">6</div>
+            <div class="stop-grid">
+              <div>
+                <h3 class="stop-title">Putting the whole kitchen on autopilot</h3>
+                <span class="stop-analogy">Everyday picture: Moving from cooking one dinner to running a timed bakery</span>
+                <p class="stop-desc">
+                  Once Sunny’s Pandas recipe works once on her laptop, the final step is scheduling it to wake up every midnight, retry automatically if a file arrives late, and scale up when her bakery grows into hundreds of cities.
+                </p>
+                <ul class="learn-list">
+                  <li><strong>Schedulers (Airflow, Prefect, Dagster):</strong> Smart alarm clocks that run each step in exact order every night.</li>
+                  <li><strong>Cloud storage &amp; warehouses:</strong> Renting unlimited online pantries like S3, BigQuery, or Snowflake.</li>
+                  <li><strong>Bigger engines:</strong> DuckDB, Polars, and Spark take over smoothly when tables outgrow a single laptop.</li>
+                </ul>
+              </div>
+              <div class="mini-lab">
+                <div class="tool-trio">
+                  <div class="tool-row">
+                    <strong>ETL vs ELT (one simple difference)</strong>
+                    <span><strong>ETL</strong> washes the data first (for example in Pandas), then puts it in the pantry. <strong>ELT</strong> puts raw data into a powerful warehouse pantry first, then cleans it inside using SQL.</span>
+                  </div>
+                  <div class="tool-row">
+                    <strong>Does Pandas become useless later?</strong>
+                    <span>Never. Even senior engineers at giant tech companies use Pandas every week to inspect new files, test ideas quickly, and build lightweight pipelines.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Chapter 4: What Happens When Sunny's Bakery Grows Huge? (Scale Dial)
+         ==================================================================== -->
+    <section class="content-section" id="scale" aria-labelledby="scaleHeading">
+      <div class="container">
+        <div class="section-head">
+          <span class="story-bridge-note">Fast-forward two years in Sunny’s story</span>
+          <h2 id="scaleHeading">When Pandas shines—and when you graduate</h2>
+          <p>
+            Pandas holds your entire table in your laptop’s working memory (RAM), which makes it blazingly fast up to a few million orders. Slide the bar below to watch Sunny’s bakery expand from one corner shop to a global app—and see which tool fits each stage.
+          </p>
+        </div>
+
+        <div class="scale-shell">
+          <div class="scale-presets" role="group" aria-label="Quick business size presets">
+            <button type="button" class="mini-tab" data-scale-preset="0">Corner bakery (5K rows)</button>
+            <button type="button" class="mini-tab" data-scale-preset="1">City fleet (500K rows)</button>
+            <button type="button" class="mini-tab" data-scale-preset="2">National chain (50M rows)</button>
+            <button type="button" class="mini-tab" data-scale-preset="3">Global app (5B rows)</button>
+          </div>
+
+          <div class="scale-slider-wrap">
+            <label for="scaleSlider" style="display:block; font-weight:700; margin-bottom:12px; font-size:0.95rem;">
+              Sunny’s daily data volume: <span id="scaleVolumeLabel" style="color: var(--signal-cobalt); font-family: var(--font-code);">500,000 rows (~65 MB)</span>
+            </label>
+            <input type="range" id="scaleSlider" class="scale-range" min="0" max="3" step="1" value="1" aria-label="Dataset volume level" />
+            <div class="scale-ticks">
+              <span>5K rows</span>
+              <span>500K rows</span>
+              <span>50M rows</span>
+              <span>5B+ rows</span>
+            </div>
+          </div>
+
+          <div class="scale-output" aria-live="polite">
+            <div>
+              <div class="scale-tool-name" id="scaleTool">Pandas (Sweet spot)</div>
+              <div class="scale-analogy" id="scaleAnalogy">Kitchen picture: A dedicated stainless-steel prep table</div>
+              <p id="scaleDesc">
+                At half a million orders, regular spreadsheets freeze and lag, while Pandas cleans, joins, and totals everything in under a second on a regular laptop.
+              </p>
+            </div>
+            <div class="ram-gauge-box">
+              <div class="ram-label-row">
+                <span>Typical laptop memory pressure</span>
+                <span id="ramPct" style="font-family: var(--font-code);">18%</span>
+              </div>
+              <div class="ram-meter">
+                <div class="ram-fill" id="ramFill" style="width: 18%; background: var(--signal-emerald-bright);"></div>
+              </div>
+              <div class="ram-verdict" id="ramVerdict">
+                Comfortable fit in memory. Ideal for Python pipelines, API pulls, and daily batch jobs.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Chapter 5: Your First 4-Week Path + Click-to-Copy Pocket Reference
+         ==================================================================== -->
+    <section class="content-section" id="roadmap" style="padding-top: 12px;" aria-labelledby="roadmapHeading">
+      <div class="container">
+        <div class="section-head">
+          <span class="story-bridge-note">Now it is your turn</span>
+          <h2 id="roadmapHeading">Your practical 4-week starter plan</h2>
+          <p>
+            Don’t get stuck watching 40 hours of dry lectures. Build one tiny, realistic story project—just like Sunny’s bakery—adding one new layer each week.
+          </p>
+        </div>
+
+        <div class="finish-grid">
+          <div class="week-list">
+            <div class="week-item">
+              <div class="week-tag">Week 1</div>
+              <div>
+                <h4>Everyday Python + opening messy files</h4>
+                <p>Practice lists, dictionaries, and short functions. Open a messy CSV and JSON file, spot bad rows, and save a cleaner copy.</p>
+              </div>
+            </div>
+            <div class="week-item">
+              <div class="week-tag">Week 2</div>
+              <div>
+                <h4>Pandas cleaning, matching, and summarizing</h4>
+                <p>Master the eight commands on the right: drop duplicates, patch blanks, join two tables, compute totals, and pack into Parquet.</p>
+              </div>
+            </div>
+            <div class="week-item">
+              <div class="week-tag">Week 3</div>
+              <div>
+                <h4>SQL + a local analytics database</h4>
+                <p>Load your Parquet output into DuckDB or PostgreSQL. Rewrite your Pandas filters, joins, and totals in SQL so both feel natural.</p>
+              </div>
+            </div>
+            <div class="week-item">
+              <div class="week-tag">Week 4</div>
+              <div>
+                <h4>Automate, guard quality, and share</h4>
+                <p>Put your project in a virtual environment, add automated sanity checks, schedule it daily with GitHub Actions or Prefect, and publish it on GitHub.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cheat-box">
+            <h3>The 8 Pandas commands that do 80% of the work</h3>
+            <p>Click any command to copy it to your clipboard whenever you practice.</p>
+            <div class="cheat-rows">
+              <button type="button" class="cheat-row" data-copy='pd.read_csv("orders.csv")'>
+                <code>pd.read_csv("orders.csv")</code>
+                <span class="cheat-desc">Open a raw file as a table</span>
+                <span class="cheat-copy-tag">Copy</span>
+              </button>
+              <button type="button" class="cheat-row" data-copy="df.info(); df.head()">
+                <code>df.info() &amp; df.head()</code>
+                <span class="cheat-desc">Peek at columns, types, and blanks</span>
+                <span class="cheat-copy-tag">Copy</span>
+              </button>
+              <button type="button" class="cheat-row" data-copy='df.drop_duplicates("id")'>
+                <code>df.drop_duplicates("id")</code>
+                <span class="cheat-desc">Remove double-counted orders</span>
+                <span class="cheat-copy-tag">Copy</span>
+              </button>
+              <button type="button" class="cheat-row" data-copy='df["price"].fillna(3.5)'>
+                <code>df["price"].fillna(3.5)</code>
+                <span class="cheat-desc">Patch missing prices cleanly</span>
+                <span class="cheat-copy-tag">Copy</span>
+              </button>
+              <button type="button" class="cheat-row" data-copy='df[df["qty"] > 0]'>
+                <code>df[df["qty"] &gt; 0]</code>
+                <span class="cheat-desc">Keep only valid positive rows</span>
+                <span class="cheat-copy-tag">Copy</span>
+              </button>
+              <button type="button" class="cheat-row" data-copy="pd.merge(orders, menu)">
+                <code>pd.merge(orders, menu)</code>
+                <span class="cheat-desc">Match two tables on a shared column</span>
+                <span class="cheat-copy-tag">Copy</span>
+              </button>
+              <button type="button" class="cheat-row" data-copy='df.groupby("van").sum()'>
+                <code>df.groupby("van").sum()</code>
+                <span class="cheat-desc">Stack individual rows into group totals</span>
+                <span class="cheat-copy-tag">Copy</span>
+              </button>
+              <button type="button" class="cheat-row" data-copy='df.to_parquet("clean.parquet")'>
+                <code>df.to_parquet("clean.parquet")</code>
+                <span class="cheat-desc">Vacuum-pack clean data for fast storage</span>
+                <span class="cheat-copy-tag">Copy</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Data Kitchen — A plain-English animated story built in pure vanilla HTML, CSS, and JavaScript.</span>
+      <a href="#top" style="font-weight: 600; color: var(--ink-primary);">Back to top</a>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       Vanilla JavaScript — 6-Act Story Cinema, Pandas Lab & Explorers
+       ====================================================================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* --------------------------------------------------------------------
+         1. Scroll Progress + Active Pill Navigation
+         -------------------------------------------------------------------- */
+      const readProgress = document.getElementById('readProgress');
+      const navLinks = Array.from(document.querySelectorAll('.site-nav a[data-nav]'));
+      const trackedSections = navLinks
+        .map((link) => ({ id: link.dataset.nav, link, el: document.getElementById(link.dataset.nav) }))
+        .filter((item) => item.el);
+
+      const updateScrollUI = () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        readProgress.style.width = pct + '%';
+
+        const probeY = scrollTop + 140;
+        let currentId = null;
+        for (const item of trackedSections) {
+          if (item.el.offsetTop <= probeY) currentId = item.id;
+        }
+        trackedSections.forEach((item) => {
+          item.link.classList.toggle('is-active', item.id === currentId);
+        });
+      };
+
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      /* --------------------------------------------------------------------
+         2. 6-Act Animated Story Engine (Starts at Pure Layman Act 1!)
+         -------------------------------------------------------------------- */
+      const PLAY_ICON_PATH = '<path d="M4.2 2.8a.9.9 0 0 1 1.35-.78l7.6 4.7a.9.9 0 0 1 0 1.54l-7.6 4.7A.9.9 0 0 1 4.2 12.2V2.8Z"/>';
+      const PAUSE_ICON_PATH = '<rect x="3.5" y="2.5" width="3.2" height="11" rx="1"/><rect x="9.3" y="2.5" width="3.2" height="11" rx="1"/>';
+
+      const STORY_ACTS = [
+        {
+          time: '9:00 PM',
+          scene: 'Closing time at Sunny’s kitchen',
+          quote: '“Why am I still adding up receipts at 11 PM?”',
+          title: 'Act 1: The baker’s headache (before any code exists)',
+          body: 'Sunny loves baking, not bookkeeping. Yet every night after closing her three vans, she sits under a desk lamp with crumpled driver slips, phone order notifications, and café emails trying to answer one human question: how many croissants should she bake tomorrow? Doing it by hand takes two exhausting hours—and one calculator slip throws off the whole morning.',
+          takeaway: 'Every real data project starts with an ordinary human question—never with technology.',
+          jargon: 'The Business Problem (Why Data Engineering Exists)',
+          codeLabel: 'No code yet — just a clear question',
+          code: `<span class="tok-cmt"># Before writing a single line of Python, write down the goal:</span>\nGoal:   Know yesterday's true sales per neighborhood by 7:00 AM.\nResult: Bake the right number of croissants with zero guesswork.`
+        },
+        {
+          time: '9:30 PM',
+          scene: 'Gathering every receipt into one place',
+          quote: '“Step one: stop losing receipts in three different places.”',
+          title: 'Act 2: Collecting every order into one safe basket',
+          body: 'Sunny’s first smart move is simple: instead of hunting across clipboards, phones, and email threads, she routes all three daily exports—van cash registers (CSV), mobile app orders (JSON), and wholesale invoices (Excel)—automatically into one central "raw landing basket." Nothing gets edited yet; the untouched originals stay safe in case she ever needs to double-check.',
+          takeaway: 'Rule #1 of Data Engineering: always keep an untouched copy of raw arrivals first.',
+          jargon: 'Data Ingestion & Raw Data Lake (Extract)',
+          codeLabel: 'Peek at the real code behind the scenes',
+          code: `<span class="tok-kw">import</span> pandas <span class="tok-kw">as</span> pd\n\nvans_df = pd.<span class="tok-fn">read_csv</span>(<span class="tok-str">"raw/register.csv"</span>)\napp_df  = pd.<span class="tok-fn">read_json</span>(<span class="tok-str">"raw/orders.json"</span>)`
+        },
+        {
+          time: '10:00 PM',
+          scene: 'Inspecting the basket before doing math',
+          quote: '“Wait—how did someone buy negative three muffins?!”',
+          title: 'Act 3: Discovering why raw receipts break totals',
+          body: 'The moment Sunny inspects her basket, real-life chaos jumps out: a driver forgot to type a croissant price (blank), spotty Wi-Fi rang up a latte twice, someone accidentally typed -3 muffins, and Downtown was spelled two different ways. If she feeds these raw slips straight into a chart, her revenue total explodes into total nonsense.',
+          takeaway: 'Real-world data is ALWAYS messy—cleaning it is where the real value begins.',
+          jargon: 'Data Profiling & Quality Checks',
+          codeLabel: 'Peek at the real code behind the scenes',
+          code: `<span class="tok-cmt"># Ask Pandas to count blanks and spot strange numbers</span>\nvans_df.<span class="tok-fn">isna</span>().<span class="tok-fn">sum</span>()\nvans_df.<span class="tok-fn">describe</span>()`
+        },
+        {
+          time: '10:15 PM',
+          scene: 'The automated Pandas prep belt switches on',
+          quote: '“That cleaned 1,420 orders in less than a second!”',
+          title: 'Act 4: Enter Pandas — the tireless kitchen helper',
+          body: 'Now Sunny builds a short Pandas recipe that acts like an automated conveyor belt. Station 1 washes messy van names, removes twin receipts, and patches blank prices. Station 2 matches every item against her master menu price list. Station 3 stacks all 1,420 clean rows into three crystal-clear neighborhood totals.',
+          takeaway: 'Pandas turns two hours of manual spreadsheet fixing into a 1-second repeatable recipe.',
+          jargon: 'Data Transformation, Joining & Grouping (Transform)',
+          codeLabel: 'Peek at the real code behind the scenes',
+          code: `clean = (raw.<span class="tok-fn">drop_duplicates</span>(<span class="tok-str">"order_id"</span>)\n            .<span class="tok-fn">merge</span>(menu, on=<span class="tok-str">"item"</span>))\ntotals = clean.<span class="tok-fn">groupby</span>(<span class="tok-str">"van"</span>)[<span class="tok-str">"revenue"</span>].<span class="tok-fn">sum</span>()`
+        },
+        {
+          time: '10:30 PM',
+          scene: 'Vacuum-sealing clean tables for the pantry',
+          quote: '“Same information—eight times smaller and ten times faster.”',
+          title: 'Act 5: Packing clean tables into the vacuum pantry',
+          body: 'Keeping giant text CSV files forever slows everything down—like storing flour in loose paper bags. Instead, Sunny’s pipeline compresses the verified table into a vacuum-sealed format called Parquet (shrinking 48 MB down to 6 MB!) and neatly shelves it inside an organized Data Warehouse built for instant lookup.',
+          takeaway: 'Parquet stores data column by column, saving space and speeding up every chart.',
+          jargon: 'Columnar Storage (Parquet) & Data Warehouse (Load)',
+          codeLabel: 'Peek at the real code behind the scenes',
+          code: `<span class="tok-cmt"># Pack tightly while remembering every exact column type</span>\nclean.<span class="tok-fn">to_parquet</span>(<span class="tok-str">"warehouse/tuesday_orders.parquet"</span>, index=<span class="tok-kw">False</span>)`
+        },
+        {
+          time: '7:00 AM',
+          scene: 'The next morning over fresh coffee',
+          quote: '“Riverside croissants jumped 42%—let’s bake 35 extra trays!”',
+          title: 'Act 6: Sleeping soundly while the kitchen runs itself',
+          body: 'Finally, Sunny connects a smart midnight alarm clock (an orchestrator like Airflow). Every night at 00:00 while she sleeps, it runs Collect → Pandas → Pack → Sanity Checks automatically, paging her only if something breaks. At 7:00 AM she opens a trustworthy baking plan and starts her morning smiling. That is the complete job of a Data Engineer.',
+          takeaway: 'Great data engineering is invisible—clean answers simply wait for you every morning.',
+          jargon: 'Pipeline Orchestration (Airflow / Prefect) & Analytics',
+          codeLabel: 'Peek at the real code behind the scenes',
+          code: `<span class="tok-cmt"># Automated nightly run with a safety guard built in</span>\n<span class="tok-kw">assert</span> (clean[<span class="tok-str">"qty"</span>] &gt; <span class="tok-num">0</span>).<span class="tok-fn">all</span>(), <span class="tok-str">"Negative order detected!"</span>\n<span class="tok-fn">publish_morning_dashboard</span>(totals)`
+        }
+      ];
+
+      let currentAct = 0;
+      let isStoryPlaying = false;
+      let storyRaf = null;
+      let actStartTime = 0;
+      const ACT_DURATION_MS = 7400;
+
+      const actTabs = Array.from(document.querySelectorAll('.act-tab'));
+      const actScenes = Array.from(document.querySelectorAll('.story-act-group'));
+      const stageTime = document.getElementById('stageTime');
+      const stageSceneLabel = document.getElementById('stageSceneLabel');
+      const stageQuote = document.getElementById('stageQuote');
+      const stageNarration = document.getElementById('stageNarration');
+      const storyTitle = document.getElementById('storyTitle');
+      const storyBody = document.getElementById('storyBody');
+      const storyTakeaway = document.getElementById('storyTakeaway');
+      const storyJargon = document.getElementById('storyJargon');
+      const storyCodeLabel = document.getElementById('storyCodeLabel');
+      const storyCode = document.getElementById('storyCode');
+      const storyPlayBtn = document.getElementById('storyPlayBtn');
+      const storyPlayIcon = document.getElementById('storyPlayIcon');
+      const storyPlayLabel = document.getElementById('storyPlayLabel');
+      const storyPrevBtn = document.getElementById('storyPrevBtn');
+      const storyNextBtn = document.getElementById('storyNextBtn');
+      const storyLaymanToggle = document.getElementById('storyLaymanToggle');
+
+      function resetActProgressBars() {
+        actTabs.forEach((tab) => {
+          const bar = tab.querySelector('.act-progress-bar');
+          if (bar) bar.style.width = '0%';
+        });
+      }
+
+      function showAct(index) {
+        currentAct = (index + STORY_ACTS.length) % STORY_ACTS.length;
+        const data = STORY_ACTS[currentAct];
+
+        actTabs.forEach((tab, idx) => {
+          tab.setAttribute('aria-selected', idx === currentAct ? 'true' : 'false');
+        });
+
+        actScenes.forEach((scene, idx) => {
+          scene.classList.toggle('is-active', idx === currentAct);
+        });
+
+        stageTime.textContent = data.time;
+        stageSceneLabel.textContent = data.scene;
+        stageQuote.textContent = data.quote;
+        storyTitle.textContent = data.title;
+        storyBody.textContent = data.body;
+        storyTakeaway.textContent = data.takeaway;
+        storyJargon.textContent = data.jargon;
+        storyCodeLabel.textContent = data.codeLabel;
+        storyCode.innerHTML = data.code;
+
+        resetActProgressBars();
+        actStartTime = performance.now();
+      }
+
+      function stopStoryPlayback() {
+        isStoryPlaying = false;
+        if (storyRaf) cancelAnimationFrame(storyRaf);
+        storyRaf = null;
+        storyPlayLabel.textContent = 'Play full story';
+        storyPlayIcon.innerHTML = PLAY_ICON_PATH;
+        resetActProgressBars();
+      }
+
+      function tickStory(now) {
+        if (!isStoryPlaying) return;
+        const elapsed = now - actStartTime;
+        const pct = Math.min(100, (elapsed / ACT_DURATION_MS) * 100);
+        const activeBar = actTabs[currentAct].querySelector('.act-progress-bar');
+        if (activeBar) activeBar.style.width = pct + '%';
+
+        if (elapsed >= ACT_DURATION_MS) {
+          if (currentAct < STORY_ACTS.length - 1) {
+            showAct(currentAct + 1);
+          } else {
+            stopStoryPlayback();
+            return;
+          }
+        }
+        storyRaf = requestAnimationFrame(tickStory);
+      }
+
+      function startStoryPlayback(fromStart = false) {
+        if (fromStart || currentAct === STORY_ACTS.length - 1) {
+          showAct(0);
+        }
+        isStoryPlaying = true;
+        actStartTime = performance.now();
+        storyPlayLabel.textContent = 'Pause story';
+        storyPlayIcon.innerHTML = PAUSE_ICON_PATH;
+        if (storyRaf) cancelAnimationFrame(storyRaf);
+        storyRaf = requestAnimationFrame(tickStory);
+      }
+
+      actTabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => {
+          showAct(idx);
+          if (isStoryPlaying) actStartTime = performance.now();
+        });
+      });
+
+      storyPlayBtn.addEventListener('click', () => {
+        if (isStoryPlaying) {
+          stopStoryPlayback();
+        } else {
+          startStoryPlayback(false);
+        }
+      });
+
+      storyPrevBtn.addEventListener('click', () => {
+        showAct(currentAct - 1);
+        if (isStoryPlaying) actStartTime = performance.now();
+      });
+
+      storyNextBtn.addEventListener('click', () => {
+        showAct(currentAct + 1);
+        if (isStoryPlaying) actStartTime = performance.now();
+      });
+
+      storyLaymanToggle.addEventListener('click', () => {
+        const isLayman = stageNarration.classList.toggle('is-layman-only');
+        storyLaymanToggle.setAttribute('aria-pressed', isLayman ? 'true' : 'false');
+        storyLaymanToggle.textContent = isLayman ? 'Show tech & code' : 'Hide code (story only)';
+      });
+
+      document.getElementById('story').addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          showAct(currentAct + 1);
+          if (isStoryPlaying) actStartTime = performance.now();
+        } else if (e.key === 'ArrowLeft') {
+          showAct(currentAct - 1);
+          if (isStoryPlaying) actStartTime = performance.now();
+        }
+      });
+
+      document.getElementById('heroStartStory').addEventListener('click', () => {
+        startStoryPlayback(true);
+      });
+
+      document.getElementById('navStartStory').addEventListener('click', () => {
+        startStoryPlayback(true);
+      });
+
+      showAct(0);
+
+      /* --------------------------------------------------------------------
+         3. Interactive Pandas DataFrame Anatomy
+         -------------------------------------------------------------------- */
+      const ANATOMY_COPY = {
+        dataframe: '<strong>DataFrame highlighted:</strong> Think of this as Sunny’s entire spreadsheet page sitting inside Python. Almost every Pandas command takes this table and hands back a cleaner version.',
+        series: '<strong>Series highlighted (price column):</strong> Grab just this column with <code>df["price"]</code>. Because every cell holds the same kind of number, Pandas can add up a million prices almost instantly.',
+        row: '<strong>Row highlighted (Order #1042):</strong> One complete customer purchase from start to finish. Grab row 1 anytime with <code>df.loc[1]</code>.',
+        index: '<strong>Index highlighted (0, 1, 2, 3):</strong> Like house numbers down a street, Pandas numbers each row automatically from 0 so it can locate or align rows in a flash.'
+      };
+
+      const anatomyBtns = Array.from(document.querySelectorAll('.anatomy-btn'));
+      const anatomyBoard = document.getElementById('anatomyBoard');
+      const anatomyCallout = document.getElementById('anatomyCallout');
+
+      anatomyBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.anatomy;
+          anatomyBoard.dataset.focus = target;
+          anatomyCallout.innerHTML = ANATOMY_COPY[target];
+          anatomyBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         4. Hands-On Interactive Pandas Prep Table
+         -------------------------------------------------------------------- */
+      const RAW_BAKERY_ROWS = [
+        { order_id: 1041, van: 'downtown ', item: 'Oat Latte', qty: 2, price: 4.50 },
+        { order_id: 1042, van: 'Riverside', item: 'Croissant', qty: 4, price: null },
+        { order_id: 1043, van: 'Downtown',  item: 'Muffin',    qty: 2, price: 3.25 },
+        { order_id: 1043, van: 'Downtown',  item: 'Muffin',    qty: 2, price: 3.25 },
+        { order_id: 1044, van: 'midtown',   item: 'Croissant', qty: -2, price: 3.50 },
+        { order_id: 1045, van: 'Riverside', item: 'Oat Latte', qty: 3, price: 4.50 },
+        { order_id: 1046, van: 'Midtown',   item: 'Muffin',    qty: 4, price: 3.25 }
+      ];
+
+      const LAB_STEP_META = [
+        {
+          title: 'Step 1: Cleaned up messy van names',
+          body: 'We trimmed invisible extra spaces and capitalized every neighborhood cleanly. Now "downtown " and "Downtown" belong to the exact same van.',
+          code: `df["van"] = df["van"].str.strip().str.title()`,
+          html: `df[<span class="tok-str">"van"</span>] = df[<span class="tok-str">"van"</span>].str.<span class="tok-fn">strip</span>().str.<span class="tok-fn">title</span>()`
+        },
+        {
+          title: 'Step 2: Removed the duplicate #1043 receipt',
+          body: 'Spotty Wi-Fi submitted order #1043 twice. One readable line spots identical order IDs and removes the accidental twin.',
+          code: `df = df.drop_duplicates(subset=["order_id"])`,
+          html: `df = df.<span class="tok-fn">drop_duplicates</span>(subset=[<span class="tok-str">"order_id"</span>])`
+        },
+        {
+          title: 'Step 3: Filled in the missing croissant price',
+          body: 'Order #1042 had a blank price tag (NaN). Instead of throwing away a real sale, we patched it cleanly with the $3.50 menu price.',
+          code: `df["price"] = df["price"].fillna(3.50)`,
+          html: `df[<span class="tok-str">"price"</span>] = df[<span class="tok-str">"price"</span>].<span class="tok-fn">fillna</span>(<span class="tok-num">3.50</span>)`
+        },
+        {
+          title: 'Step 4: Dropped the impossible -2 croissant typo',
+          body: 'Nobody can buy negative two pastries. Filtering keeps only rows where the quantity is greater than zero.',
+          code: `df = df[df["qty"] > 0]`,
+          html: `df = df[df[<span class="tok-str">"qty"</span>] &gt; <span class="tok-num">0</span>]`
+        },
+        {
+          title: 'Step 5: Multiplied every order’s total at once',
+          body: 'Notice we did not calculate row by row! Pandas multiplies the entire quantity column by the entire price column in one instant sweep.',
+          code: `df["revenue"] = df["qty"] * df["price"]`,
+          html: `df[<span class="tok-str">"revenue"</span>] = df[<span class="tok-str">"qty"</span>] * df[<span class="tok-str">"price"</span>]`
+        },
+        {
+          title: 'Step 6: Stacked everything into van totals',
+          body: 'Grand finale: groupby() sorts all clean receipts by neighborhood van and adds up each van’s sales—ready for Sunny’s sunrise baking plan.',
+          code: `summary = df.groupby("van", as_index=False)["revenue"].sum()`,
+          html: `summary = df.<span class="tok-fn">groupby</span>(<span class="tok-str">"van"</span>, as_index=<span class="tok-kw">False</span>)[<span class="tok-str">"revenue"</span>].<span class="tok-fn">sum</span>()`
+        }
+      ];
+
+      let labStage = -1;
+      let labAutoTimer = null;
+
+      const labStepBtns = Array.from(document.querySelectorAll('.recipe-btn'));
+      const labThead = document.getElementById('labThead');
+      const labTbody = document.getElementById('labTbody');
+      const labMetrics = document.getElementById('labMetrics');
+      const labExplainTitle = document.getElementById('labExplainTitle');
+      const labExplainBody = document.getElementById('labExplainBody');
+      const labScript = document.getElementById('labScript');
+      const copyScriptBtn = document.getElementById('copyScriptBtn');
+
+      function computeLabState(stage) {
+        let rows = RAW_BAKERY_ROWS.map((r, i) => ({ ...r, _origIdx: i }));
+        const hasRevenue = stage >= 4;
+        const isGrouped = stage >= 5;
+
+        if (stage >= 0) {
+          rows = rows.map((r) => {
+            const cleaned = r.van.trim().replace(/^./, (c) => c.toUpperCase());
+            return { ...r, van: cleaned, _vanFixed: stage === 0 && cleaned !== r.van };
+          });
+        }
+
+        if (stage >= 1) {
+          const seen = new Set();
+          rows = rows.filter((r) => {
+            if (seen.has(r.order_id)) return false;
+            seen.add(r.order_id);
+            return true;
+          });
+        }
+
+        if (stage >= 2) {
+          rows = rows.map((r) => {
+            if (r.price === null) {
+              return { ...r, price: 3.50, _priceFixed: stage === 2 };
+            }
+            return r;
+          });
+        }
+
+        if (stage >= 3) {
+          rows = rows.filter((r) => r.qty > 0);
+        }
+
+        if (hasRevenue) {
+          rows = rows.map((r) => ({
+            ...r,
+            revenue: +(r.qty * r.price).toFixed(2),
+            _revNew: stage === 4
+          }));
+        }
+
+        let issues = 0;
+        const ids = new Set();
+        rows.forEach((r) => {
+          if (r.van !== r.van.trim() || r.van[0] !== r.van[0].toUpperCase()) issues++;
+          if (ids.has(r.order_id)) issues++;
+          ids.add(r.order_id);
+          if (r.price === null) issues++;
+          if (r.qty <= 0) issues++;
+        });
+
+        let grouped = null;
+        if (isGrouped) {
+          const map = new Map();
+          rows.forEach((r) => {
+            const prev = map.get(r.van) || { van: r.van, orders: 0, items: 0, revenue: 0 };
+            prev.orders += 1;
+            prev.items += r.qty;
+            prev.revenue = +(prev.revenue + r.revenue).toFixed(2);
+            map.set(r.van, prev);
+          });
+          grouped = Array.from(map.values()).sort((a, b) => b.revenue - a.revenue);
+        }
+
+        const totalRev = rows.some((r) => r.price === null)
+          ? null
+          : rows.reduce((acc, r) => acc + r.qty * r.price, 0);
+
+        return { rows, hasRevenue, isGrouped, grouped, issues, totalRev };
+      }
+
+      function renderLab(stage) {
+        labStage = stage;
+        const state = computeLabState(stage);
+
+        labStepBtns.forEach((btn, idx) => {
+          const isDone = idx <= stage;
+          btn.classList.toggle('is-done', isDone);
+          btn.classList.toggle('is-next', idx === stage + 1);
+          const badge = btn.querySelector('.recipe-step-num');
+          if (badge) badge.textContent = isDone ? '✓' : String(idx + 1);
+        });
+
+        const revDisplay = state.totalRev === null
+          ? 'NaN (broken)'
+          : '$' + state.totalRev.toFixed(2);
+        const revClass = state.issues > 0 ? 'is-warn' : 'is-ok';
+        const issueClass = state.issues > 0 ? 'is-warn' : 'is-ok';
+
+        labMetrics.innerHTML = `
+          <div class="metric-chip">Rows: <strong>${state.isGrouped ? state.grouped.length : state.rows.length}</strong></div>
+          <div class="metric-chip ${issueClass}">Mistakes left: <strong>${state.issues}</strong></div>
+          <div class="metric-chip ${revClass}">Daily total: <strong>${revDisplay}</strong></div>
+        `;
+
+        if (state.isGrouped) {
+          const maxRev = Math.max(...state.grouped.map((g) => g.revenue));
+          labThead.innerHTML = `
+            <tr>
+              <th class="df-idx">idx</th>
+              <th>van</th>
+              <th>orders</th>
+              <th>items_sold</th>
+              <th>total_revenue</th>
+            </tr>
+          `;
+          labTbody.innerHTML = state.grouped.map((g, i) => {
+            const pct = Math.round((g.revenue / maxRev) * 100);
+            return `
+              <tr>
+                <td class="df-idx">${i}</td>
+                <td class="cell-fixed">${g.van}</td>
+                <td>${g.orders}</td>
+                <td>${g.items}</td>
+                <td class="cell-new">
+                  <span class="group-bar-track"><span class="group-bar-fill" style="width:${pct}%"></span></span>
+                  $${g.revenue.toFixed(2)}
+                </td>
+              </tr>
+            `;
+          }).join('');
+        } else {
+          labThead.innerHTML = `
+            <tr>
+              <th class="df-idx">idx</th>
+              <th>order_id</th>
+              <th>van</th>
+              <th>item</th>
+              <th>qty</th>
+              <th>price</th>
+              ${state.hasRevenue ? '<th>revenue</th>' : ''}
+            </tr>
+          `;
+          const seenIds = new Set();
+          labTbody.innerHTML = state.rows.map((r, i) => {
+            const isDupe = seenIds.has(r.order_id);
+            seenIds.add(r.order_id);
+            const vanDirty = r.van !== r.van.trim() || r.van[0] !== r.van[0].toUpperCase();
+
+            const idCls = isDupe ? 'cell-bad' : '';
+            const vanCls = vanDirty ? 'cell-warn' : (r._vanFixed ? 'cell-fixed' : '');
+            const qtyCls = r.qty <= 0 ? 'cell-bad' : '';
+            const priceCls = r.price === null ? 'cell-bad' : (r._priceFixed ? 'cell-fixed' : '');
+            const revCls = r._revNew ? 'cell-new' : '';
+
+            return `
+              <tr>
+                <td class="df-idx">${i}</td>
+                <td class="${idCls}">${r.order_id}${isDupe ? ' (dupe)' : ''}</td>
+                <td class="${vanCls}">${vanDirty ? '"' + r.van + '"' : r.van}</td>
+                <td>${r.item}</td>
+                <td class="${qtyCls}">${r.qty}</td>
+                <td class="${priceCls}">${r.price === null ? 'NaN' : '$' + r.price.toFixed(2)}</td>
+                ${state.hasRevenue ? `<td class="${revCls}">$${r.revenue.toFixed(2)}</td>` : ''}
+              </tr>
+            `;
+          }).join('');
+        }
+
+        if (stage === -1) {
+          labExplainTitle.textContent = 'Starting point: Raw Tuesday receipts';
+          labExplainBody.textContent = 'Look at the highlighted everyday mistakes: extra spaces in "downtown ", order #1043 recorded twice, a blank NaN price on Croissant, and an impossible -2 muffin typo. Click Step 1 to clean the first one.';
+        } else {
+          labExplainTitle.textContent = LAB_STEP_META[stage].title;
+          labExplainBody.textContent = LAB_STEP_META[stage].body;
+        }
+
+        const lines = [
+          { html: `<span class="tok-kw">import</span> pandas <span class="tok-kw">as</span> pd`, fresh: false },
+          { html: `df = pd.<span class="tok-fn">read_csv</span>(<span class="tok-str">"tuesday_orders.csv"</span>)`, fresh: false }
+        ];
+        for (let i = 0; i <= stage; i++) {
+          lines.push({ html: LAB_STEP_META[i].html, fresh: i === stage });
+        }
+        labScript.innerHTML = lines
+          .map((l) => `<span class="script-line ${l.fresh ? 'is-fresh' : ''}">${l.html}</span>`)
+          .join('');
+      }
+
+      function stopLabAuto() {
+        if (labAutoTimer) {
+          clearInterval(labAutoTimer);
+          labAutoTimer = null;
+        }
+      }
+
+      labStepBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopLabAuto();
+          renderLab(Number(btn.dataset.step));
+        });
+      });
+
+      document.getElementById('labResetBtn').addEventListener('click', () => {
+        stopLabAuto();
+        renderLab(-1);
+      });
+
+      document.getElementById('labAutoBtn').addEventListener('click', () => {
+        stopLabAuto();
+        renderLab(-1);
+        let step = 0;
+        labAutoTimer = setInterval(() => {
+          renderLab(step);
+          step++;
+          if (step >= LAB_STEP_META.length) stopLabAuto();
+        }, 1250);
+      });
+
+      copyScriptBtn.addEventListener('click', async () => {
+        const plainLines = ['import pandas as pd', 'df = pd.read_csv("tuesday_orders.csv")'];
+        for (let i = 0; i <= labStage; i++) plainLines.push(LAB_STEP_META[i].code);
+        try {
+          await navigator.clipboard.writeText(plainLines.join('\n'));
+          copyScriptBtn.textContent = 'Copied';
+          setTimeout(() => { copyScriptBtn.textContent = 'Copy code'; }, 1600);
+        } catch {
+          copyScriptBtn.textContent = 'Select & copy';
+          setTimeout(() => { copyScriptBtn.textContent = 'Copy code'; }, 1600);
+        }
+      });
+
+      renderLab(-1);
+
+      /* --------------------------------------------------------------------
+         5. Prerequisite Mini-Explorers
+         -------------------------------------------------------------------- */
+      const FORMAT_DATA = {
+        csv: {
+          code: `order_id,van,item,price\n1041,Downtown,Oat Latte,4.50\n1042,Riverside,Croissant,3.50`,
+          note: 'CSV is just plain text with commas. Any human or spreadsheet can open it—but it forgets column types and takes up lots of disk space.'
+        },
+        json: {
+          code: `{\n  "order_id": 1041,\n  "van": "Downtown",\n  "items": [{"name": "Oat Latte", "price": 4.50}]\n}`,
+          note: 'JSON shines for phone apps and websites because one order can nest multiple items inside it. Engineers flatten it into clean rows for reporting.'
+        },
+        parquet: {
+          code: `[Column: order_id] -> 1041, 1042  (int64)\n[Column: van]      -> "Downtown", "Riverside" (dict)\n[Column: price]    -> 4.50, 3.50  (float64)`,
+          note: 'Parquet packs values column by column. If Sunny only wants total price, the computer reads ONLY the price column and skips everything else.'
+        }
+      };
+
+      const fmtCode = document.getElementById('fmtCode');
+      const fmtNote = document.getElementById('fmtNote');
+      const fmtTabs = Array.from(document.querySelectorAll('[data-fmt]'));
+
+      function showFormat(key) {
+        fmtCode.textContent = FORMAT_DATA[key].code;
+        fmtNote.textContent = FORMAT_DATA[key].note;
+        fmtTabs.forEach((t) => t.setAttribute('aria-selected', t.dataset.fmt === key ? 'true' : 'false'));
+      }
+      fmtTabs.forEach((t) => t.addEventListener('click', () => showFormat(t.dataset.fmt)));
+      showFormat('csv');
+
+      const PY_DATA = {
+        list: {
+          code: `prices = [4.50, 3.50, 3.25]\nprices.append(5.00)\nprint(sum(prices))  # 16.25`,
+          note: 'A Python list is just an ordered tray of values. A Pandas Series (one column) is essentially a super-charged Python list.'
+        },
+        dict: {
+          code: `order = {"id": 1041, "van": "Downtown", "price": 4.50}\nprint(order["van"])  # Downtown`,
+          note: 'A dictionary matches names to values. A Pandas DataFrame is built like a dictionary of columns: {"van": [...], "price": [...]}.'
+        },
+        func: {
+          code: `def clean_van(name):\n    return name.strip().title()\n\nclean_van(" downtown ")  # "Downtown"`,
+          note: 'Functions let you name a cleaning rule once and reuse it cleanly across files and daily jobs.'
+        },
+        comp: {
+          code: `files = ["mon.csv", "tue.csv", "wed.csv"]\ntables = [pd.read_csv(f) for f in files]\nall_week = pd.concat(tables)`,
+          note: 'Short loops help you open dozens of daily receipt files and stack them together in three clean lines.'
+        }
+      };
+
+      const pyCode = document.getElementById('pyCode');
+      const pyNote = document.getElementById('pyNote');
+      const pyTabs = Array.from(document.querySelectorAll('[data-py]'));
+
+      function showPy(key) {
+        pyCode.textContent = PY_DATA[key].code;
+        pyNote.textContent = PY_DATA[key].note;
+        pyTabs.forEach((t) => t.setAttribute('aria-selected', t.dataset.py === key ? 'true' : 'false'));
+      }
+      pyTabs.forEach((t) => t.addEventListener('click', () => showPy(t.dataset.py)));
+      showPy('list');
+
+      const SQL_TWINS = {
+        filter: {
+          sql: `SELECT *\nFROM orders\nWHERE qty > 0\n  AND van = 'Riverside';`,
+          pd: `orders[\n  (orders["qty"] > 0) &\n  (orders["van"] == "Riverside")\n]`,
+          note: 'Both keep only valid Riverside sales. Once you look past the punctuation, the thinking is identical.'
+        },
+        join: {
+          sql: `SELECT o.*, m.cost\nFROM orders o\nLEFT JOIN menu m\n  ON o.item = m.item;`,
+          pd: `pd.merge(\n  orders, menu,\n  on="item",\n  how="left"\n)`,
+          note: 'A LEFT JOIN keeps every bakery order and attaches matching menu details without ever accidentally losing a sale.'
+        },
+        group: {
+          sql: `SELECT van,\n       SUM(revenue) AS total\nFROM orders\nGROUP BY van;`,
+          pd: `orders\n  .groupby("van")["revenue"]\n  .sum()`,
+          note: 'Both split receipts into one bucket per van, then collapse each bucket into a single total.'
+        },
+        sort: {
+          sql: `SELECT item, revenue\nFROM orders\nORDER BY revenue DESC\nLIMIT 5;`,
+          pd: `orders[["item", "revenue"]]\n  .sort_values("revenue",\n               ascending=False)\n  .head(5)`,
+          note: 'Sorting and picking the top five answers "What sold best today?" in one quick step.'
+        }
+      };
+
+      const sqlTwinCode = document.getElementById('sqlTwinCode');
+      const pdTwinCode = document.getElementById('pdTwinCode');
+      const sqlTwinNote = document.getElementById('sqlTwinNote');
+      const sqlTabs = Array.from(document.querySelectorAll('[data-sql]'));
+
+      function showSqlTwin(key) {
+        sqlTwinCode.textContent = SQL_TWINS[key].sql;
+        pdTwinCode.textContent = SQL_TWINS[key].pd;
+        sqlTwinNote.textContent = SQL_TWINS[key].note;
+        sqlTabs.forEach((t) => t.setAttribute('aria-selected', t.dataset.sql === key ? 'true' : 'false'));
+      }
+      sqlTabs.forEach((t) => t.addEventListener('click', () => showSqlTwin(t.dataset.sql)));
+      showSqlTwin('filter');
+
+      document.querySelectorAll('[data-trap]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const revealed = btn.classList.toggle('is-revealed');
+          const status = btn.querySelector('.trap-status');
+          if (status) status.textContent = revealed ? 'Prevention shown' : 'Inspect bug';
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         6. Interactive Data Scale Dial
+         -------------------------------------------------------------------- */
+      const SCALE_LEVELS = [
+        {
+          volume: '5,000 rows (~600 KB)',
+          tool: 'Spreadsheets or Pandas',
+          analogy: 'Kitchen picture: A clean wooden cutting board',
+          desc: 'At a few thousand orders, Excel or Google Sheets works fine for one-off checks. Reach for Pandas as soon as you repeat the same cleanup every week and want zero manual mistakes.',
+          ramPct: '3%',
+          ramWidth: 6,
+          ramColor: 'var(--signal-emerald-bright)',
+          verdict: 'Tiny footprint. Runs almost instantly on any computer.'
+        },
+        {
+          volume: '500,000 rows (~65 MB)',
+          tool: 'Pandas (Sweet spot)',
+          analogy: 'Kitchen picture: A dedicated stainless-steel prep table',
+          desc: 'At half a million orders, regular spreadsheets freeze and lag, while Pandas cleans, joins, and totals everything in under a second on a regular laptop.',
+          ramPct: '18%',
+          ramWidth: 20,
+          ramColor: 'var(--signal-emerald-bright)',
+          verdict: 'Comfortable fit in memory. Ideal for daily Python pipelines and API pulls.'
+        },
+        {
+          volume: '50 Million rows (~8 GB)',
+          tool: 'DuckDB or Polars (Modern single-machine speed)',
+          analogy: 'Kitchen picture: A multi-blade commercial food processor',
+          desc: 'Pandas loads everything into memory on one processor lane, so 8 GB of raw data can quickly fill up your laptop. Polars and DuckDB stream Parquet files across every lane smoothly on the same computer.',
+          ramPct: '82%',
+          ramWidth: 82,
+          ramColor: 'var(--signal-amber-bright)',
+          verdict: 'Pandas starts sweating here. DuckDB or Polars buys 10x–30x more headroom before needing cloud clusters.'
+        },
+        {
+          volume: '5 Billion+ rows (5 TB+)',
+          tool: 'Apache Spark + Cloud Data Warehouse',
+          analogy: 'Kitchen picture: A network of synchronized regional kitchens',
+          desc: 'No single computer holds terabytes of daily clicks at once. Distributed tools like Spark, BigQuery, or Snowflake split the table across dozens of machines working together—using the exact same filter, join, and group ideas you learned in Pandas.',
+          ramPct: '100% (Outgrows 1 laptop)',
+          ramWidth: 100,
+          ramColor: 'var(--signal-violet)',
+          verdict: 'Too big for any single laptop—but every Pandas and SQL mental model transfers straight over.'
+        }
+      ];
+
+      const scaleSlider = document.getElementById('scaleSlider');
+      const scaleVolumeLabel = document.getElementById('scaleVolumeLabel');
+      const scaleTool = document.getElementById('scaleTool');
+      const scaleAnalogy = document.getElementById('scaleAnalogy');
+      const scaleDesc = document.getElementById('scaleDesc');
+      const ramPct = document.getElementById('ramPct');
+      const ramFill = document.getElementById('ramFill');
+      const ramVerdict = document.getElementById('ramVerdict');
+      const scalePresetBtns = Array.from(document.querySelectorAll('[data-scale-preset]'));
+
+      function updateScale(idx) {
+        const level = SCALE_LEVELS[idx];
+        scaleSlider.value = String(idx);
+        scaleVolumeLabel.textContent = level.volume;
+        scaleTool.textContent = level.tool;
+        scaleAnalogy.textContent = level.analogy;
+        scaleDesc.textContent = level.desc;
+        ramPct.textContent = level.ramPct;
+        ramFill.style.width = level.ramWidth + '%';
+        ramFill.style.background = level.ramColor;
+        ramVerdict.textContent = level.verdict;
+        scalePresetBtns.forEach((b) => {
+          b.setAttribute('aria-selected', Number(b.dataset.scalePreset) === idx ? 'true' : 'false');
+        });
+      }
+
+      scaleSlider.addEventListener('input', (e) => updateScale(Number(e.target.value)));
+      scalePresetBtns.forEach((b) => {
+        b.addEventListener('click', () => updateScale(Number(b.dataset.scalePreset)));
+      });
+      updateScale(1);
+
+      /* --------------------------------------------------------------------
+         7. Click-to-Copy Pocket Cheat Sheet
+         -------------------------------------------------------------------- */
+      document.querySelectorAll('.cheat-row[data-copy]').forEach((row) => {
+        row.addEventListener('click', async () => {
+          const snippet = row.dataset.copy;
+          const tag = row.querySelector('.cheat-copy-tag');
+          try {
+            await navigator.clipboard.writeText(snippet);
+            row.classList.add('is-copied');
+            if (tag) tag.textContent = 'Copied';
+            setTimeout(() => {
+              row.classList.remove('is-copied');
+              if (tag) tag.textContent = 'Copy';
+            }, 1400);
+          } catch {
+            if (tag) tag.textContent = 'Select';
+          }
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>
